@@ -1,0 +1,9 @@
+/* Solo per l'editor: niente testata fissa sopra il contenuto e contorni
+   leggeri per riconoscere i contenitori vuoti. */
+.site-header{ position:static; }
+.mobile-bar, .whatsapp-fab{ display:none !important; }
+.hero{ padding-top:90px; }
+.prod-index__hero{ padding-top:90px; }
+.zb-page{ padding-top:60px; }
+.editor-styles-wrapper .wp-block-post-content{ min-height:40vh; }
+.wp-block-group:empty{ min-height:40px; outline:1px dashed var(--border); }
