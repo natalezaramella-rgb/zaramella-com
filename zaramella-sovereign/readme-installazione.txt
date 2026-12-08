@@ -199,6 +199,12 @@ CRONOLOGIA VERSIONI PRECEDENTI (riassunto)
   terminale (pallino giallo e "natale@zaramella:~$ ./vcard"); davanti
   alle etichette delle righe un pallino giallo al posto del "$".
 
+- 08/12/2026 21:10 (v1.3.3): nella pagina /vcard quarto box "QR" dopo
+  "WWW": apre il QR code a tutto schermo su fondo nero, sopra la pagina,
+  per farlo inquadrare o fotografare. L'immagine e' in
+  assets/img/vcard-qr.png (ritagliata dai bordi neri); per cambiarla
+  basta sostituire quel file.
+
 NOTE SULLA PROTEZIONE ANTI-BOT (v1.1.4)
 --------------------------------------------
 - Se in futuro installi un plugin di cache a pagina intera (es. WP
