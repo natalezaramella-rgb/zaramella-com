@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Firma di rilascio: le credenziali arrivano solo da variabili d'ambiente (segreti di
+// GitHub Actions), mai dal repository. Senza, l'APK e' firmato con la chiave di prova
+// della macchina che compila (docs/ANALISI.md, decisione D-05).
+def releaseKeystore = System.getenv('ZNFCLINK_KEYSTORE_FILE')
+
+android {
+    namespace 'com.zaramella.znfclink'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.zaramella.znfclink'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.9.0'
+    }
+
+    signingConfigs {
+        release {
+            if (releaseKeystore) {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('ZNFCLINK_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ZNFCLINK_KEY_ALIAS')
+                keyPassword System.getenv('ZNFCLINK_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig releaseKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Generazione del QR code (UC-004). Licenza Apache 2.0.
+    implementation 'com.google.zxing:core:3.5.3'
+
+    testImplementation 'junit:junit:4.13.2'
+}

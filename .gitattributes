@@ -1,0 +1,5 @@
+# Fine riga LF nel repository; gli script per Windows restano CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">ZNfcLink</string>
+    <string name="eyebrow" translatable="false">// ZNfcLink</string>
+    <string name="app_tagline">Your link, one tap away.</string>
+
+    <string name="hce_description">ZNfcLink: sends your link over NFC</string>
+    <string name="hce_aid_description">NFC tag with your link</string>
+
+    <string name="qr_hint">Tap the QR code to show it full screen</string>
+    <string name="qr_empty">Set your link below: the QR code appears here.</string>
+    <string name="qr_content_description">QR code of your link</string>
+
+    <string name="status_on_title">Transmitting</string>
+    <string name="status_on_text">Hold the other phone against the back of this one.</string>
+    <string name="status_off_title">Transmission off</string>
+    <string name="status_off_text">Turn on “Transmit now” to send the link.</string>
+    <string name="status_no_link_title">Set your link</string>
+    <string name="status_no_link_text">Write the link below and save it.</string>
+    <string name="status_nfc_off_title">NFC is off</string>
+    <string name="status_nfc_off_text">Turn NFC on in the phone settings. You can still show the QR code.</string>
+    <string name="status_no_nfc_title">NFC not available</string>
+    <string name="status_no_nfc_text">This phone cannot transmit over NFC. You can still show the QR code.</string>
+    <string name="open_nfc_settings">Open NFC settings</string>
+
+    <string name="tx_now">Transmit now</string>
+    <string name="always_on">Always on</string>
+    <string name="always_on_desc">Also transmits when the app is closed, whenever the screen is on.</string>
+
+    <string name="label_link">// Link</string>
+    <string name="link_hint">https://example.com/your-page</string>
+    <string name="save_link">Save link</string>
+    <string name="link_invalid">Enter a web address, for example example.com/your-page</string>
+
+    <string name="label_qr">// QR code</string>
+    <string name="pick_image">Use my own QR image</string>
+    <string name="reset_qr">Go back to the generated QR</string>
+
+    <string name="last_read">Last read by another phone: %1$s, %2$s</string>
+    <string name="last_read_never">No phone has read the link yet.</string>
+
+    <string name="help_button">How it works</string>
+    <string name="help_title">How it works</string>
+    <string name="help_close">Close</string>
+    <string name="help_text">ZNfcLink turns your phone into an NFC tag that carries a link of your choice. When another phone touches yours, it opens the link. Nothing has to be installed on the other phone.\n\n1. SET THE LINK\nWrite the web address you want to share and tap “Save link”.\n\n2. TRANSMIT\nEvery time you open the app, transmission turns on. Hold the other phone against the back of yours for a couple of seconds. You can turn transmission off with the “Transmit now” switch.\n\n3. ALWAYS ON\nWith “Always on” the link is also sent when the app is closed. The screen must be on: NFC does not transmit while the screen is off.\n\n4. QR CODE\nIf NFC does not work, tap the QR code: it opens full screen so the other person can scan it with the camera. You can replace the generated QR with your own image; black borders are trimmed automatically.\n\nGOOD TO KNOW\n• iPhone: the phone must be unlocked and in use; a notification appears and must be tapped.\n• Android: NFC must be on and the phone unlocked.\n• The other phone receives a link, not a contact.\n• The app works entirely on your phone: it has no account, no server and sends no data to anyone.</string>
+
+    <string name="toast_saved">Link saved</string>
+    <string name="toast_read">Link read by the other phone</string>
+    <string name="toast_image_saved">QR image saved</string>
+    <string name="toast_image_error">This image cannot be used</string>
+
+    <string name="footer">ZNfcLink %1$s · Zaramella Consulting</string>
+</resources>

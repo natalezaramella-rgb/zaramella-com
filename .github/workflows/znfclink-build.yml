@@ -1,0 +1,69 @@
+# Compila ZNfcLink a ogni modifica del ramo "znfclink": esegue i test, crea l'APK
+# e lo pubblica nella release di prova del repository.
+name: ZNfcLink build
+
+on:
+  push:
+    branches: [znfclink]
+    paths:
+      - 'znfclink/**'
+      - '.github/workflows/znfclink-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: znfclink-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test e APK
+        working-directory: znfclink
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace testReleaseUnitTest assembleRelease
+
+      - name: Nome e impronta dell'APK
+        id: apk
+        working-directory: znfclink
+        run: |
+          VERSION=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          mkdir -p ../dist
+          cp app/build/outputs/apk/release/app-release.apk "../dist/ZNfcLink-${VERSION}.apk"
+          cd ../dist
+          sha256sum "ZNfcLink-${VERSION}.apk" | tee "ZNfcLink-${VERSION}.apk.sha256"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZNfcLink-${{ steps.apk.outputs.version }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Release di prova
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.apk.outputs.version }}
+        run: |
+          TAG=znfclink-prova
+          NOTES="Build di prova di ZNfcLink ${VERSION}, generata in automatico dal commit ${GITHUB_SHA::7}. Firmata con una chiave di prova: per installare una build successiva va prima disinstallata questa."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "ZNfcLink ${VERSION} (prova)" --notes "$NOTES" --prerelease
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "ZNfcLink ${VERSION} (prova)" --notes "$NOTES" --prerelease
+          fi
+          gh release upload "$TAG" dist/ZNfcLink-${VERSION}.apk dist/ZNfcLink-${VERSION}.apk.sha256 --clobber

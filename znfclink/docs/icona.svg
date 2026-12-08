@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <rect width="108" height="108" fill="#0A0C10"/>
+  <!-- Z -->
+  <path fill="#FFD500" d="M27,36 H57 V44 L39.5,64 H57 V72 H27 V64 L44.5,44 H27 Z"/>
+  <!-- onde NFC -->
+  <g fill="none" stroke="#FFD500" stroke-width="4.6" stroke-linecap="round">
+    <path d="M65.2,46.8 A10.2,10.2 0 0 1 65.2,61.2"/>
+    <path d="M70.6,41.4 A17.8,17.8 0 0 1 70.6,66.6"/>
+    <path d="M76,36 A25.5,25.5 0 0 1 76,72"/>
+  </g>
+</svg>
