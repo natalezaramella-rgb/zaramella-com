@@ -2,7 +2,6 @@ package com.zaramella.znfclink;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
 import com.google.zxing.common.BitMatrix;
@@ -13,9 +12,9 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Fornisce l'immagine del QR code: quella scelta dall'utente, se c'e', altrimenti un QR
- * generato dal link, giallo su nero.
- * Rif. docs/ANALISI.md, UC-004 (Mostrare il QR code) e UC-005 (Usare una propria immagine QR).
+ * Fornisce il QR code di una scheda: l'immagine scelta dall'utente, se c'e', altrimenti
+ * un QR generato dal link, giallo su nero.
+ * Rif. docs/ANALISI.md, UC-004 (Mostrare il QR code), regola RB-08.
  */
 final class QrSource {
 
@@ -27,44 +26,35 @@ final class QrSource {
     private QrSource() {
     }
 
-    static boolean hasCustomImage(Context context) {
-        File file = Prefs.customQrFile(context);
+    static boolean hasCustomImage(Context context, Profile profile) {
+        File file = Store.qrFile(context, profile.id);
         return file.exists() && file.length() > 0;
     }
 
-    /** Immagine da mostrare, oppure null se non c'e' ne' un'immagine ne' un link. */
-    static Bitmap load(Context context, int sizePx) {
-        Bitmap custom = loadCustom(context);
+    /** Vero se la scheda ha un QR da mostrare. */
+    static boolean available(Context context, Profile profile) {
+        return profile.showQr && (hasCustomImage(context, profile) || !profile.link.isEmpty());
+    }
+
+    /** Immagine da mostrare, oppure null se la scheda non mostra il QR. */
+    static Bitmap load(Context context, Profile profile, int sizePx) {
+        if (!profile.showQr) {
+            return null;
+        }
+        Bitmap custom = loadCustom(context, profile);
         if (custom != null) {
             return custom;
         }
-        String link = new Prefs(context).getLink();
-        if (link == null || link.isEmpty()) {
+        if (profile.link.isEmpty()) {
             return null;
         }
-        return generate(link, sizePx);
+        return generate(profile.link, sizePx);
     }
 
     /** RB-08: l'immagine dell'utente viene ritagliata dai bordi scuri. */
-    private static Bitmap loadCustom(Context context) {
-        if (!hasCustomImage(context)) {
-            return null;
-        }
+    private static Bitmap loadCustom(Context context, Profile profile) {
         try {
-            String path = Prefs.customQrFile(context).getAbsolutePath();
-            BitmapFactory.Options bounds = new BitmapFactory.Options();
-            bounds.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(path, bounds);
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-                return null;
-            }
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            int sample = 1;
-            while (Math.max(bounds.outWidth, bounds.outHeight) / sample > MAX_SIDE) {
-                sample *= 2;
-            }
-            options.inSampleSize = sample;
-            Bitmap bitmap = BitmapFactory.decodeFile(path, options);
+            Bitmap bitmap = Images.load(Store.qrFile(context, profile.id), MAX_SIDE);
             if (bitmap == null) {
                 return null;
             }

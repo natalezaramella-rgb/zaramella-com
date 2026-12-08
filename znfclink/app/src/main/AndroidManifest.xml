@@ -16,10 +16,11 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- Ingresso senza schermata: sceglie dove andare (UC-008). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:windowSoftInputMode="stateHidden|adjustResize">
+            android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -27,9 +28,26 @@
         </activity>
 
         <activity
+            android:name=".ChooserActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CardActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".QrActivity"
             android:exported="false"
             android:theme="@style/QrTheme" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <activity
             android:name=".HelpActivity"

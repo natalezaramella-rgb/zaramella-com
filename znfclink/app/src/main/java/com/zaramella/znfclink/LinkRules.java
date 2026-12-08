@@ -15,6 +15,25 @@ final class LinkRules {
     private LinkRules() {
     }
 
+    /** Link senza "https://" e senza barra finale, come lo si legge sulla scheda. */
+    static String shortLabel(String link) {
+        if (link == null) {
+            return "";
+        }
+        String text = link.trim();
+        int scheme = text.indexOf("://");
+        if (scheme >= 0) {
+            text = text.substring(scheme + 3);
+        }
+        if (text.startsWith("www.")) {
+            text = text.substring(4);
+        }
+        while (text.endsWith("/")) {
+            text = text.substring(0, text.length() - 1);
+        }
+        return text;
+    }
+
     /**
      * Ripulisce il testo scritto dall'utente e lo restituisce come link completo,
      * oppure null se non e' un indirizzo web valido.

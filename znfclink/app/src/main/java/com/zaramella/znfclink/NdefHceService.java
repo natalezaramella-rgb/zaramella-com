@@ -23,7 +23,7 @@ public class NdefHceService extends HostApduService {
         }
         byte[] response = emulator.process(commandApdu);
         if (emulator.consumeNdefRead()) {
-            new Prefs(this).setLastRead(System.currentTimeMillis());
+            new Store(this).setLastRead(System.currentTimeMillis());
             TxState.notifyRead();
         }
         return response;
@@ -34,13 +34,13 @@ public class NdefHceService extends HostApduService {
         emulator = null;
     }
 
-    /** Restituisce null quando non si deve trasmettere (RB-07) o manca il link. */
+    /** Restituisce null quando non si deve trasmettere (RB-07) o non c'e' una scheda con un link. */
     private Type4TagEmulator createEmulator() {
-        Prefs prefs = new Prefs(this);
-        String link = prefs.getLink();
-        if (link == null || link.isEmpty() || !TxState.shouldTransmit(prefs.isAlwaysOn())) {
+        Store store = new Store(this);
+        Profile active = store.active(); // RB-10: la scheda pubblicata per ultima
+        if (active == null || active.link.isEmpty() || !TxState.shouldTransmit(store.isAlwaysOn())) {
             return null;
         }
-        return new Type4TagEmulator(NdefUri.encodeMessage(link));
+        return new Type4TagEmulator(NdefUri.encodeMessage(active.link));
     }
 }

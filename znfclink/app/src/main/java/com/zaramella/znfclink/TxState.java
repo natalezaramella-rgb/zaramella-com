@@ -11,21 +11,24 @@ final class TxState {
         void onLinkRead();
     }
 
-    /** Interruttore "Trasmetti ora": torna acceso ogni volta che l'app viene aperta (RB-06). */
+    /** Trasmissione attiva o in pausa: torna attiva ogni volta che l'app viene aperta (RB-06). */
     static volatile boolean txNow = true;
     /** Vero mentre una schermata dell'app e' in primo piano. */
     static volatile boolean appInForeground;
+    /** Vero mentre e' in primo piano la scheda di un link, o il suo QR a tutto schermo. */
+    static volatile boolean publishing;
     static volatile Listener listener;
 
     private TxState() {
     }
 
     /**
-     * RB-07: con l'app in primo piano decide l'interruttore "Trasmetti ora";
-     * con l'app chiusa o in secondo piano decide l'opzione "Sempre attivo".
+     * RB-07: con l'app in primo piano si trasmette solo dalla scheda di un link e solo se la
+     * trasmissione non e' stata messa in pausa; con l'app chiusa o in secondo piano decide
+     * l'opzione "Sempre attivo".
      */
     static boolean shouldTransmit(boolean alwaysOn) {
-        return appInForeground ? txNow : alwaysOn;
+        return appInForeground ? (publishing && txNow) : alwaysOn;
     }
 
     static void notifyRead() {

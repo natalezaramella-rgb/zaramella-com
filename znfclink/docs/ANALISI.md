@@ -9,6 +9,8 @@ ZNfcLink è un'app Android che fa comportare il telefono come un tag NFC di sola
 
 Stato (08/12/2026 21:15): versione 0.9.0. La logica è coperta da test automatici; il comportamento NFC su telefoni reali **non è ancora stato provato** (vedi capitolo 10).
 
+Aggiornamento dell'08/12/2026 21:45, versione 0.10.0: l'app gestisce **più link**. Ogni link ha una scheda con nome, logo, QR code e contatti facoltativi (UC-007, UC-008, UC-009). Dove i casi d'uso qui sotto parlano «del link» si intende il link della scheda pubblicata.
+
 ## 2. Attori
 
 - **Utente**: chi ha l'app e vuole condividere il proprio link.
@@ -49,6 +51,23 @@ Stato (08/12/2026 21:15): versione 0.9.0. La logica è coperta da test automatic
 ### UC-006 — Leggere la guida (priorità media)
 - **Flusso principale**: da «Come funziona» si apre la guida, in italiano o inglese secondo la lingua del telefono.
 
+### UC-007 — Gestire i link (priorità alta) — aggiunto l'08/12/2026 21:45
+- **Trigger**: l'Utente apre le Impostazioni (icona in alto nella scheda o nella scelta).
+- **Flusso principale**: 1) «Aggiungi un link»; 2) l'Utente scrive il link (obbligatorio) e, se vuole, il nome della scheda, un logo, una propria immagine QR e i contatti; 3) «Salva».
+- **Flussi alternativi**: a) modifica di un link esistente toccandolo nell'elenco; b) eliminazione, con conferma: spariscono anche logo e immagine QR; c) link non valido: segnalato, non si salva.
+- **Dati della scheda**: nome della scheda, link, logo e modo di mostrarlo (così com'è, giallo, su fondo bianco), QR sì/no e immagine QR, nome, cognome, qualifica, azienda, telefono, email, seconda email, sito web, LinkedIn, sede, partita IVA. Tutti facoltativi tranne il link.
+- **Criteri di accettazione**: i link restano dopo la chiusura dell'app; chi aveva un solo link nella 0.9.0 lo ritrova come prima scheda.
+- **Test**: `ProfileTest`, `LinkRulesTest`.
+
+### UC-008 — Scegliere il link all'apertura (priorità alta) — aggiunto l'08/12/2026 21:45
+- **Flusso principale**: con più link, all'apertura l'app chiede quale pubblicare; ogni voce mostra la miniatura del logo, se c'è, altrimenti l'iniziale, e il nome della scheda con il link.
+- **Flussi alternativi**: a) un solo link: si apre direttamente la sua scheda; b) nessun link: si aprono le Impostazioni; c) dalla scheda, il pulsante di cambio riporta alla scelta.
+
+### UC-009 — Mostrare la scheda (priorità alta) — aggiunto l'08/12/2026 21:45
+- **Flusso principale**: la scheda mostra in testa il logo, poi nome, qualifica e azienda, i contatti compilati, il link, il riquadro NFC e il riquadro del QR code. Finché la scheda è aperta il link viene trasmesso via NFC (UC-001).
+- **Flussi alternativi**: a) un tocco su un contatto lo copia; b) un tocco sul riquadro NFC mette in pausa o riprende la trasmissione, oppure apre le impostazioni se l'NFC è spento; c) un tocco sul riquadro QR lo apre a tutto schermo (UC-004); d) senza contatti la scheda mostra solo nome, link e riquadri.
+- **Criteri di accettazione**: compaiono solo i campi compilati; i riquadri NFC e QR restano sempre in vista in fondo allo schermo.
+
 ## 4. Regole di business
 
 - **RB-01** Il telefono si presenta come tag NFC Forum Tipo 4 con un solo messaggio NDEF.
@@ -59,16 +78,22 @@ Stato (08/12/2026 21:15): versione 0.9.0. La logica è coperta da test automatic
 - **RB-06** La trasmissione si riaccende ogni volta che l'app torna in primo piano.
 - **RB-07** Con l'app in primo piano decide «Trasmetti ora»; con l'app chiusa decide «Sempre attivo».
 - **RB-08** Dall'immagine QR dell'Utente vengono tolti i bordi scuri, lasciando un piccolo margine.
+- **RB-09** (08/12/2026 21:45) Nella scelta, una scheda si riconosce dal nome dato dall'Utente; se manca si usa nome e cognome, poi l'azienda, poi il link.
+- **RB-10** (08/12/2026 21:45) La scheda pubblicata è l'ultima aperta: è quella che «Sempre attivo» trasmette ad app chiusa.
+- **RB-11** (08/12/2026 21:45) Logo e immagine QR: solo immagini leggibili, di massimo 20 MB, copiate nell'area privata dell'app.
+
+Modifiche dell'08/12/2026 21:45 a regole esistenti: **RB-06** e **RB-07** — con l'app in primo piano si trasmette solo dalla scheda di un link (o dal suo QR a tutto schermo) e solo se la trasmissione non è in pausa; nelle Impostazioni e nella scelta non si trasmette.
 
 ## 5. Dati trattati
 
-Tutto resta sul telefono: link, opzione «Sempre attivo», ora dell'ultima lettura, eventuale immagine QR. L'app non ha account, non contatta server e non chiede permessi oltre all'NFC. Il backup automatico del sistema è disattivato.
+Tutto resta sul telefono: schede (link, nome, contatti), loghi e immagini QR, scheda pubblicata, opzione «Sempre attivo», ora dell'ultima lettura. L'app non ha account, non contatta server e non chiede permessi oltre all'NFC. Il backup automatico del sistema è disattivato.
 
 ## 6. Requisiti non funzionali
 
 - Android 8.0 o successivo (API 26); testi in italiano e inglese.
 - Aspetto giallo su nero, coerente con zaramella.com.
 - Nessuna dipendenza di rete; una sola libreria esterna (ZXing core, Apache 2.0) per generare il QR.
+- (08/12/2026 21:45) Caratteri Space Grotesk, Inter e JetBrains Mono inclusi nell'app (licenza SIL Open Font 1.1), gli stessi del sito.
 
 ## 7. Requisiti standard non applicabili
 
@@ -78,6 +103,7 @@ multi-tenant, profili e login; audit trail consultabile dall'amministratore; sta
 ## 8. Dipendenze
 
 UC-001 dipende da UC-003. UC-004 dipende da UC-003 oppure UC-005. UC-002 dipende da UC-001.
+(08/12/2026 21:45) UC-008 e UC-009 dipendono da UC-007; UC-001 e UC-004 partono dalla scheda (UC-009).
 
 ## 9. Decisioni
 
@@ -85,10 +111,13 @@ UC-001 dipende da UC-003. UC-004 dipende da UC-003 oppure UC-005. UC-002 dipende
 - **D-02** (08/12/2026 21:15) Java senza librerie di interfaccia: APK piccolo e meno parti da mantenere.
 - **D-03** (08/12/2026 21:15) Da Android 15, mentre l'app trasmette, il telefono smette di fare da lettore, così tra due Android è l'altro a leggere. Da verificare sui telefoni.
 - **D-04** (08/12/2026 21:15) Il QR generato è giallo su nero, come l'immagine fornita. Alcuni lettori datati potrebbero non leggere i QR a colori invertiti.
+- **D-06** (08/12/2026 21:45) La scheda e la scelta del link sono pagine locali dentro l'app (cartella `assets`), mostrate con il componente web di Android: così l'aspetto è identico a quello controllato in anteprima e allo stile del sito. Non caricano nulla da internet e non permettono navigazione.
+- **D-07** (08/12/2026 21:45) I campi dei contatti sono gli stessi della pagina zaramella.com/vcard.
 - **D-05** (08/12/2026 21:15) Le build di prova sono firmate con una chiave di prova; la chiave di rilascio verrà creata solo dopo conferma e non starà mai nel repository.
 
 ## 10. Punti aperti
 
 - Prova su telefoni reali: Android → iPhone, Android → Android, schermo bloccato, «Sempre attivo».
+- (08/12/2026 21:45) Le schermate di Impostazioni e modifica non sono state viste su un telefono: aspetto da verificare.
 - Chiave di firma di rilascio e pubblicazione (pagina sul sito, eventuale Play Store).
 - Le issue GitHub per i casi d'uso non sono state create: si creano quando viene deciso.

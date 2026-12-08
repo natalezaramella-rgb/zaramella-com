@@ -29,6 +29,7 @@ abstract class TxActivity extends Activity {
         super.onResume();
         resumed = true;
         TxState.appInForeground = true;
+        TxState.publishing = publishes();
         applyRouting();
     }
 
@@ -37,6 +38,7 @@ abstract class TxActivity extends Activity {
         setRouting(false);
         resumed = false;
         TxState.appInForeground = false;
+        TxState.publishing = false;
         super.onPause();
     }
 
@@ -53,9 +55,14 @@ abstract class TxActivity extends Activity {
         }
     }
 
+    /** Vero per le schermate che pubblicano una scheda (scheda e QR a tutto schermo). */
+    protected boolean publishes() {
+        return false;
+    }
+
     protected boolean transmittingNow() {
-        String link = new Prefs(this).getLink();
-        return resumed && TxState.txNow && nfcEnabled() && link != null && !link.isEmpty();
+        Profile active = new Store(this).active();
+        return resumed && publishes() && TxState.txNow && nfcEnabled() && active != null && !active.link.isEmpty();
     }
 
     /** Allinea il telefono allo stato attuale della trasmissione. */

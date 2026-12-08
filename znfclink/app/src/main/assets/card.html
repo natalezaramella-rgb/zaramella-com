@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZNfcLink</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* Scheda pubblica di un link: quella che il cliente vede sul telefono.
+   Rif. docs/ANALISI.md, UC-009 (Mostrare la scheda). */
+.page{position:relative;min-height:100vh;display:flex;flex-direction:column;padding:14px 16px 16px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:42px}
+.logo{display:none;align-items:center;justify-content:flex-start;max-width:62%;height:76px}
+.logo.is-on{display:flex}
+.logo img{display:block;max-width:100%;max-height:76px;object-fit:contain}
+.logo.is-plate{padding:10px 14px;background:#fff;border-radius:2px}
+.logo.is-plate img{max-height:56px}
+.logo.is-tint{width:76px}
+.logo.is-tint span{display:block;width:76px;height:76px;background:var(--accent);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(255,213,0,.25))}
+.tools{display:flex;gap:8px;margin-left:auto}
+.id{margin-top:18px}
+.id h1{margin:6px 0 0;font-family:var(--font-head);font-weight:600;font-size:clamp(28px,8.6vw,38px);line-height:1.04;letter-spacing:-.01em;overflow-wrap:anywhere}
+.id h1 span{color:var(--accent);text-shadow:0 0 24px var(--accent-glow)}
+.role{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.role b{color:var(--fg);font-weight:600}
+.rows{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--border-soft)}
+.rows:empty{display:none}
+.row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 2px;border-bottom:1px solid var(--border-soft)}
+.row:active{background:rgba(255,213,0,.06)}
+.row .k{flex:none;width:86px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted-2);white-space:nowrap}
+.row .k::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent-glow);margin-right:8px;vertical-align:middle;position:relative;top:-1px}
+.row .v{flex:1;min-width:0;font-size:15.5px;color:var(--fg);overflow-wrap:anywhere}
+.row .c{flex:none;width:16px;height:16px;fill:none;stroke:var(--muted-2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row .ok{display:none;flex:none;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.row.is-copied .ok{display:inline}
+.row.is-copied .c{display:none}
+.share{position:sticky;bottom:0;margin:auto -16px -16px;padding:26px 16px 16px;background:linear-gradient(to bottom,rgba(10,12,16,0),var(--bg) 22px)}
+/* Senza contatti il nome sta al centro dello spazio libero, piu' grande. */
+.page.is-bare .id{margin-top:auto}
+.page.is-bare .id h1{font-size:clamp(34px,10.5vw,46px)}
+@media (max-height:700px){.row{padding:9px 2px}.rows{margin-top:14px}.id{margin-top:12px}.tile{min-height:112px}.tile .art{width:38px;height:38px;margin-bottom:6px}.tile .s{font-size:12px}.logo{height:60px}.logo img{max-height:60px}.logo.is-tint,.logo.is-tint span{width:60px;height:60px}}
+.link{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--card);border-radius:2px}
+.link svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.link span{min-width:0;font-family:var(--font-mono);font-size:13.5px;color:var(--fg);overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tiles.is-single{grid-template-columns:1fr}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:132px;padding:14px;border:1px solid var(--border);background:var(--card);border-radius:2px;overflow:hidden;transition:border-color .2s ease}
+.tile:active{border-color:var(--accent)}
+.tile .art{align-self:flex-end;width:50px;height:50px;margin-bottom:8px}
+.tile .tx{display:block}
+.tile .art svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tile .t{display:block;font-family:var(--font-mono);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.tile .s{display:block;margin-top:5px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+/* NFC: onde ferme e grigie da spento, gialle e in movimento durante la trasmissione */
+.nfc .art svg{stroke:var(--muted-2);stroke-width:2.6}
+.nfc .dot{fill:var(--muted-2);stroke:none}
+.nfc.is-on{border-color:var(--accent-dim);background:radial-gradient(120% 120% at 100% 0%,rgba(255,213,0,.14) 0%,rgba(255,213,0,0) 62%),var(--card)}
+.nfc.is-on .art svg{stroke:var(--accent)}
+.nfc.is-on .dot{fill:var(--accent)}
+.nfc.is-on .t{color:var(--accent)}
+.nfc.is-on .w1{animation:wave 1.6s ease-in-out infinite}
+.nfc.is-on .w2{animation:wave 1.6s ease-in-out .22s infinite}
+.nfc.is-on .w3{animation:wave 1.6s ease-in-out .44s infinite}
+@keyframes wave{0%,100%{opacity:.25}45%{opacity:1}}
+.nfc.is-read{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.qr{background:var(--accent);border-color:var(--accent)}
+.qr .t{color:var(--bg)}
+.qr .s{color:rgba(10,12,16,.72)}
+.qr .art svg{stroke:var(--bg);stroke-width:2.2}
+.qr:active{box-shadow:0 0 0 3px var(--accent-glow)}
+@media (max-width:350px){.row .k{width:76px;font-size:10.5px}.row .v{font-size:14px}.tile{min-height:120px;padding:12px}.tile .art{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.nfc.is-on .w1,.nfc.is-on .w2,.nfc.is-on .w3{animation:none}}
+</style>
+</head>
+<body>
+<main class="page">
+	<div class="top">
+		<div class="logo" id="logo"></div>
+		<div class="tools">
+			<button class="tool" id="switch" hidden aria-label="Cambia link"><svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></button>
+			<button class="tool" id="settings" aria-label="Impostazioni"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button>
+		</div>
+	</div>
+	<section class="id">
+		<span class="eyebrow" id="eyebrow"></span>
+		<h1 id="name"></h1>
+		<p class="role" id="role"></p>
+	</section>
+	<ul class="rows" id="rows"></ul>
+	<section class="share">
+		<div class="link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><span id="link"></span></div>
+		<div class="tiles" id="tiles">
+			<button class="tile nfc" id="nfc">
+				<span class="art"><svg viewBox="0 0 48 48"><circle class="dot" cx="9" cy="24" r="3.2"/><path class="w1" d="M17 16a11.300 11.300 0 0 1 0 16"/><path class="w2" d="M24.500 10.500a19 19 0 0 1 0 27"/><path class="w3" d="M32 5a26.800 26.800 0 0 1 0 38"/></svg></span>
+				<span class="tx"><span class="t" id="nfcTitle"></span><span class="s" id="nfcText"></span></span>
+			</button>
+			<button class="tile qr" id="qr">
+				<span class="art"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="15" height="15"/><rect x="28" y="5" width="15" height="15"/><rect x="5" y="28" width="15" height="15"/><path d="M11 11h3v3h-3zM34 11h3v3h-3zM11 34h3v3h-3zM28 28h5v5h-5zM43 28v15H28M38 38h.1"/></svg></span>
+				<span class="tx"><span class="t" id="qrTitle"></span><span class="s" id="qrText"></span></span>
+			</button>
+		</div>
+	</section>
+</main>
+<script>
+(function () {
+	// Senza l'app (anteprima nel browser) si usano dati di esempio.
+	var ZN = window.ZN || window.ZN_MOCK;
+	var D = JSON.parse(ZN.getData());
+	var IT = D.lang === 'it';
+	var L = IT ? {
+		phone: 'tel:', email: 'email:', email2: 'email 2:', web: 'web:', linkedin: 'linkedin:', address: 'sede:', vat: 'p.iva:',
+		copied: 'copiato', qrTitle: 'QR code', qrText: 'Tocca per aprirlo a tutto schermo',
+		on: ['NFC attivo', 'Avvicina il tuo telefono al retro di questo'],
+		off: ['NFC in pausa', 'Tocca per trasmettere il link'],
+		nfc_off: ['NFC spento', 'Tocca per accenderlo nelle impostazioni'],
+		no_nfc: ['NFC assente', 'Questo telefono non trasmette: usa il QR code'],
+		read: ['Link ricevuto', 'Il telefono ha letto il link']
+	} : {
+		phone: 'tel:', email: 'email:', email2: 'email 2:', web: 'web:', linkedin: 'linkedin:', address: 'address:', vat: 'vat:',
+		copied: 'copied', qrTitle: 'QR code', qrText: 'Tap to show it full screen',
+		on: ['NFC on', 'Hold your phone against the back of this one'],
+		off: ['NFC paused', 'Tap to transmit the link'],
+		nfc_off: ['NFC is off', 'Tap to turn it on in settings'],
+		no_nfc: ['No NFC', 'This phone cannot transmit: use the QR code'],
+		read: ['Link received', 'The phone has read the link']
+	};
+	function $(id) { return document.getElementById(id); }
+
+	// Logo: originale, colorato di giallo oppure su fondo chiaro.
+	if (D.logo) {
+		var logo = $('logo');
+		logo.classList.add('is-on');
+		if (D.logoStyle === 1) {
+			logo.classList.add('is-tint');
+			var mask = document.createElement('span');
+			mask.style.setProperty('--logo', 'url("' + D.logo + '")');
+			logo.appendChild(mask);
+		} else {
+			if (D.logoStyle === 2) { logo.classList.add('is-plate'); }
+			var img = document.createElement('img');
+			img.src = D.logo;
+			img.alt = '';
+			logo.appendChild(img);
+		}
+	}
+
+	// Intestazione: nome e cognome se ci sono, altrimenti il nome del link.
+	var person = ((D.first || '') + ' ' + (D.last || '')).trim();
+	var h1 = $('name');
+	if (person) {
+		if (D.first) { h1.appendChild(document.createTextNode(D.first + (D.last ? ' ' : ''))); }
+		if (D.last) { var s = document.createElement('span'); s.textContent = D.last + '.'; h1.appendChild(s); }
+		$('eyebrow').textContent = '// ' + (D.label || 'vCard');
+	} else {
+		var s2 = document.createElement('span'); s2.textContent = (D.org || D.label) + '.'; h1.appendChild(s2);
+		$('eyebrow').textContent = '// ' + (D.org && D.label !== D.org ? D.label : 'ZNfcLink');
+	}
+	var role = $('role');
+	if (D.title) { var b = document.createElement('b'); b.textContent = D.title; role.appendChild(b); }
+	if (D.org && person) { role.appendChild(document.createTextNode((D.title ? ' · ' : '') + D.org)); }
+	if (!role.childNodes.length) { role.hidden = true; }
+
+	// Contatti: solo i campi compilati; un tocco li copia (UC-009).
+	var rows = $('rows');
+	['phone', 'email', 'email2', 'web', 'linkedin', 'address', 'vat'].forEach(function (key) {
+		var value = D[key];
+		if (!value) { return; }
+		var li = document.createElement('li');
+		var row = document.createElement('button');
+		row.className = 'row';
+		var k = document.createElement('span'); k.className = 'k'; k.textContent = L[key];
+		var v = document.createElement('span'); v.className = 'v'; v.textContent = value;
+		var ok = document.createElement('span'); ok.className = 'ok'; ok.textContent = L.copied;
+		row.appendChild(k); row.appendChild(v); row.appendChild(ok);
+		row.insertAdjacentHTML('beforeend', '<svg class="c" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.500"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>');
+		row.addEventListener('click', function () {
+			ZN.copy(value);
+			row.classList.add('is-copied');
+			setTimeout(function () { row.classList.remove('is-copied'); }, 1600);
+		});
+		li.appendChild(row);
+		rows.appendChild(li);
+	});
+
+	if (!rows.childNodes.length) { document.querySelector('.page').classList.add('is-bare'); }
+
+	$('link').textContent = D.linkShort || D.link;
+	$('qrTitle').textContent = L.qrTitle;
+	$('qrText').textContent = L.qrText;
+	if (!D.hasQr) { $('qr').hidden = true; $('tiles').classList.add('is-single'); }
+	if (D.multiple) { $('switch').hidden = false; }
+
+	var nfc = $('nfc');
+	var state = D.tx;
+	function paint(key) {
+		var text = L[key] || L.off;
+		$('nfcTitle').textContent = text[0];
+		$('nfcText').textContent = text[1];
+		nfc.classList.toggle('is-on', state === 'on');
+	}
+	// Chiamate dall'app quando cambia lo stato o un telefono legge il link.
+	window.znState = function (value) { state = value; paint(value); };
+	window.znRead = function () {
+		paint('read');
+		nfc.classList.add('is-read');
+		setTimeout(function () { nfc.classList.remove('is-read'); paint(state); }, 2600);
+	};
+	paint(state);
+
+	nfc.addEventListener('click', function () { ZN.toggleTx(); });
+	$('qr').addEventListener('click', function () { ZN.openQr(); });
+	$('settings').addEventListener('click', function () { ZN.openSettings(); });
+	$('switch').addEventListener('click', function () { ZN.switchLink(); });
+})();
+</script>
+</body>
+</html>
