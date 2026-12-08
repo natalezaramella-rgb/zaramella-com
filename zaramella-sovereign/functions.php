@@ -5,7 +5,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'ZS_VERSION', '1.3.1' );
+define( 'ZS_VERSION', '1.3.2' );
 
 // Numero WhatsApp e messaggio precompilato per i pulsanti "Scrivici su WhatsApp".
 // Per cambiarli in futuro, modifica solo queste due righe.
@@ -872,27 +872,23 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 a{color:inherit;text-decoration:none}
 .vc{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:12px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 .vc-win{flex:1;display:flex;flex-direction:column;width:100%;margin:0 auto;border:1px solid var(--border);background:var(--card);border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.vc-bar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;overflow:hidden}
-.vc-bar .dots{display:flex;gap:6px;flex:none}
-.vc-bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--border)}
-.vc-bar .dots i:first-child{background:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
 .vc-body{flex:1;display:flex;flex-direction:column;padding:16px 16px 14px}
 .vc-id{display:flex;align-items:center;gap:14px}
 .vc-logo-wrap{flex:none;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--bg);filter:drop-shadow(0 0 10px rgba(255,213,0,.18))}
 .vc-logo{display:block;width:68%;height:68%;background:var(--accent);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
-.vc-eyebrow{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-.vc h1{margin:0;font-family:var(--font-head);font-weight:600;font-size:clamp(25px,7.4vw,31px);line-height:1.05;letter-spacing:-.01em}
+.vc-eyebrow{display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.vc h1{margin:0;font-family:var(--font-head);font-weight:600;font-size:clamp(27px,8vw,34px);line-height:1.05;letter-spacing:-.01em}
 .vc h1 span{color:var(--accent);text-shadow:0 0 24px var(--accent-glow)}
-.vc-role{margin:5px 0 0;font-size:13.5px;color:var(--muted)}
+.vc-role{margin:5px 0 0;font-size:14.5px;color:var(--muted)}
 .vc-role b{color:var(--fg);font-weight:600}
 .vc-list{flex:1 1 auto;display:flex;flex-direction:column;list-style:none;margin:clamp(10px,2svh,22px) 0 0;padding:0;border-top:1px solid var(--border-soft)}
 .vc-list li{flex:1 1 auto;display:flex;max-height:74px;border-bottom:1px solid var(--border-soft)}
 .vc-row{display:flex;align-items:center;gap:10px;width:100%;padding:clamp(7px,1.45svh,14px) 2px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease}
 .vc-row:hover,.vc-row:focus-visible{background:rgba(255,213,0,.05);outline:none}
 .vc-row:focus-visible{box-shadow:inset 0 0 0 1px var(--accent)}
-.vc-row .k{flex:none;width:84px;font-family:var(--font-mono);font-size:11px;color:var(--muted-2);white-space:nowrap}
-.vc-row .k::before{content:"$";color:var(--accent);margin-right:7px}
-.vc-row .v{flex:1;min-width:0;font-size:14px;color:var(--fg);overflow-wrap:anywhere}
+.vc-row .k{flex:none;width:84px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted-2);white-space:nowrap}
+.vc-row .k::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent-glow);margin-right:8px;vertical-align:middle;position:relative;top:-1px}
+.vc-row .v{flex:1;min-width:0;font-size:15.5px;color:var(--fg);overflow-wrap:anywhere}
 .vc-row .ic{flex:none;width:16px;height:16px;fill:none;stroke:var(--muted-2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s ease}
 .vc-row:hover .ic,.vc-row:focus-visible .ic{stroke:var(--accent)}
 .vc-row .ic.wa{stroke:var(--wa)}
@@ -900,31 +896,33 @@ a{color:inherit;text-decoration:none}
 .vc-row.is-copied .tag{display:inline}
 .vc-row.is-copied .ic{display:none}
 .vc-actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.vc-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:2px;font-family:var(--font-mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--fg);white-space:nowrap;transition:border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
+.vc-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:2px;font-family:var(--font-mono);font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--fg);white-space:nowrap;transition:border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
 .vc-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vc-btn:hover,.vc-btn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-.vc-btn--primary{grid-column:1/-1;min-height:50px;background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700;font-size:13px}
+.vc-btn--primary{grid-column:1/-1;min-height:50px;background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700;font-size:14px}
 .vc-btn--primary:hover,.vc-btn--primary:focus-visible{color:var(--bg);box-shadow:0 0 0 3px var(--accent-glow);transform:translateY(-1px)}
 .vc-btn--wa svg{stroke:var(--wa)}
 .vc-btn--wa:hover,.vc-btn--wa:focus-visible{border-color:var(--wa);color:var(--wa)}
 /* 08/12/2026 19:55 (v1.3.1): tre box in riga (Chiama, WhatsApp, WWW); su telefono icona sopra l'etichetta. */
 .vc-btn:not(.vc-btn--primary){padding:10px 8px;letter-spacing:.09em}
-@media (max-width:559px){.vc-btn:not(.vc-btn--primary){flex-direction:column;gap:4px;padding:6px 4px;font-size:10.5px;letter-spacing:.08em}}
+@media (max-width:559px){.vc-btn:not(.vc-btn--primary){flex-direction:column;gap:4px;padding:6px 4px;font-size:11.5px;letter-spacing:.08em}}
 .vc-noscript{margin:10px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--muted)}
-@media (max-width:389px){.vc-row{gap:8px}.vc-row .k{width:78px}.vc-row .v{font-size:13.5px}}
-@media (max-width:350px){.vc-row{gap:8px}.vc-row .k{width:74px;font-size:10px}.vc-row .k::before{margin-right:5px}.vc-row .v{font-size:12.5px}.vc-row .ic{width:14px;height:14px}.vc-body{padding:14px 12px 12px}.vc-btn{letter-spacing:.08em;font-size:11px}.vc-role{font-size:12.5px}}
-@media (min-width:390px) and (max-width:559px){.vc-row .v{font-size:15px}}
+@media (max-width:389px){.vc-row{gap:8px}.vc-row .k{width:80px;font-size:11px}.vc-row .v{font-size:14.5px}}
+@media (max-width:350px){.vc-row{gap:8px}.vc-row .k{width:70px;font-size:10px}.vc-row .k::before{margin-right:5px}.vc-row .v{font-size:13px}.vc-row .ic{width:14px;height:14px}.vc-body{padding:14px 12px 12px}.vc-btn{letter-spacing:.08em;font-size:12px}.vc-btn:not(.vc-btn--primary){font-size:11px}.vc-role{font-size:13.5px}}
+@media (min-width:390px) and (max-width:559px){.vc-row .v{font-size:15.5px}}
+@media (min-width:410px) and (max-width:559px){.vc-row .v{font-size:16px}}
 @media (min-height:720px) and (max-width:559px){.vc-body{padding-top:22px}.vc-logo-wrap{width:66px;height:66px}.vc-list{margin-top:22px}.vc-actions{padding-top:18px}.vc-btn{min-height:48px}.vc-btn--primary{min-height:54px}}
-@media (max-height:610px){.vc-bar{display:none}.vc-logo-wrap{width:50px;height:50px}.vc-body{padding-top:14px}.vc-btn{min-height:42px}.vc-btn--primary{min-height:46px}}
-@media (min-width:560px){.vc{align-items:center;justify-content:center;padding:28px}.vc-win{flex:none;max-width:480px}.vc-body{padding:26px 26px 24px}.vc-row{padding:13px 2px}.vc-row .v{font-size:15px}.vc-list{margin-top:22px}.vc-actions{padding-top:22px}}
-@media (min-width:920px){.vc-win{max-width:940px}.vc-bar{font-size:11.5px;padding:12px 18px}.vc-body{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-rows:auto 1fr;column-gap:48px;padding:40px}.vc-id{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:22px}.vc-logo-wrap{width:92px;height:92px}.vc h1{font-size:46px}.vc-eyebrow{font-size:12px;margin-bottom:10px}.vc-role{font-size:16px;margin-top:12px}.vc-list{grid-column:2;grid-row:1/3;margin-top:0;align-self:center}.vc-row{padding:15px 4px}.vc-row .k{width:112px;font-size:12.5px}.vc-row .v{font-size:15.5px}.vc-actions{grid-column:1;grid-row:2;align-self:end;margin-top:0;padding-top:34px}.vc-btn{min-height:48px}.vc-btn--primary{min-height:54px}}
+@media (max-height:610px){.vc-logo-wrap{width:50px;height:50px}.vc-body{padding-top:14px}.vc-btn{min-height:42px}.vc-btn--primary{min-height:46px}}
+/* 08/12/2026 20:00 (v1.3.2): su telefoni bassi le righe si compattano, cosi' i caratteri piu' grandi restano in una schermata. */
+@media (max-height:610px) and (max-width:559px){.vc-row{padding-top:clamp(3px,.75svh,14px);padding-bottom:clamp(3px,.75svh,14px)}.vc-list{margin-top:8px}.vc-actions{padding-top:10px}}
+@media (min-width:560px){.vc{align-items:center;justify-content:center;padding:28px}.vc-win{flex:none;max-width:480px}.vc-body{padding:26px 26px 24px}.vc-row{padding:13px 2px}.vc-row .v{font-size:16px}.vc-list{margin-top:22px}.vc-actions{padding-top:22px}}
+@media (min-width:920px){.vc-win{max-width:940px}.vc-body{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-rows:auto 1fr;column-gap:48px;padding:40px}.vc-id{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:22px}.vc-logo-wrap{width:92px;height:92px}.vc h1{font-size:46px}.vc-eyebrow{font-size:12.5px;margin-bottom:10px}.vc-role{font-size:17px;margin-top:12px}.vc-list{grid-column:2;grid-row:1/3;margin-top:0;align-self:center}.vc-row{padding:15px 4px}.vc-row .k{width:112px;font-size:13px}.vc-row .v{font-size:16.5px}.vc-actions{grid-column:1;grid-row:2;align-self:end;margin-top:0;padding-top:34px}.vc-btn{min-height:48px}.vc-btn--primary{min-height:54px}}
 @media (prefers-reduced-motion:no-preference){.vc-win{animation:vcIn .5s ease both}.vc-list li{animation:vcIn .45s ease both;animation-delay:calc(var(--i)*45ms + 120ms)}@keyframes vcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
 <main class="vc" id="vc" data-p="<?php echo esc_attr( $payload ); ?>">
 	<div class="vc-win">
-		<div class="vc-bar"><span class="dots"><i></i><i></i><i></i></span><span>natale@zaramella:~$ ./vcard</span></div>
 		<div class="vc-body">
 			<header class="vc-id">
 				<?php if ( $logo ) : ?>

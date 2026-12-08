@@ -194,6 +194,11 @@ CRONOLOGIA VERSIONI PRECEDENTI (riassunto)
 - 08/12/2026 19:55 (v1.3.1): nella pagina /vcard, accanto a "Chiama" e
   "WhatsApp", nuovo box "WWW" che porta alla home del sito.
 
+- 08/12/2026 20:00 (v1.3.2): pagina /vcard con caratteri un po' piu'
+  grandi, sempre in una sola schermata; tolta la riga in alto in stile
+  terminale (pallino giallo e "natale@zaramella:~$ ./vcard"); davanti
+  alle etichette delle righe un pallino giallo al posto del "$".
+
 NOTE SULLA PROTEZIONE ANTI-BOT (v1.1.4)
 --------------------------------------------
 - Se in futuro installi un plugin di cache a pagina intera (es. WP
