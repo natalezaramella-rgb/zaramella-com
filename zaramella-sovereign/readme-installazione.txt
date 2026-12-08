@@ -191,6 +191,9 @@ CRONOLOGIA VERSIONI PRECEDENTI (riassunto)
   (natalezaramella-rgb/zaramella-com, ramo theme) e lo ZIP da
   installare nell'archivio wp-plugins-repo, cartella themes/.
 
+- 08/12/2026 19:55 (v1.3.1): nella pagina /vcard, accanto a "Chiama" e
+  "WhatsApp", nuovo box "WWW" che porta alla home del sito.
+
 NOTE SULLA PROTEZIONE ANTI-BOT (v1.1.4)
 --------------------------------------------
 - Se in futuro installi un plugin di cache a pagina intera (es. WP

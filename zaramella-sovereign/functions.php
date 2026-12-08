@@ -5,7 +5,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'ZS_VERSION', '1.3.0' );
+define( 'ZS_VERSION', '1.3.1' );
 
 // Numero WhatsApp e messaggio precompilato per i pulsanti "Scrivici su WhatsApp".
 // Per cambiarli in futuro, modifica solo queste due righe.
@@ -899,7 +899,7 @@ a{color:inherit;text-decoration:none}
 .vc-row .tag{flex:none;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:none}
 .vc-row.is-copied .tag{display:inline}
 .vc-row.is-copied .ic{display:none}
-.vc-actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vc-actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vc-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:2px;font-family:var(--font-mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--fg);white-space:nowrap;transition:border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
 .vc-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vc-btn:hover,.vc-btn:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
@@ -907,6 +907,9 @@ a{color:inherit;text-decoration:none}
 .vc-btn--primary:hover,.vc-btn--primary:focus-visible{color:var(--bg);box-shadow:0 0 0 3px var(--accent-glow);transform:translateY(-1px)}
 .vc-btn--wa svg{stroke:var(--wa)}
 .vc-btn--wa:hover,.vc-btn--wa:focus-visible{border-color:var(--wa);color:var(--wa)}
+/* 08/12/2026 19:55 (v1.3.1): tre box in riga (Chiama, WhatsApp, WWW); su telefono icona sopra l'etichetta. */
+.vc-btn:not(.vc-btn--primary){padding:10px 8px;letter-spacing:.09em}
+@media (max-width:559px){.vc-btn:not(.vc-btn--primary){flex-direction:column;gap:4px;padding:6px 4px;font-size:10.5px;letter-spacing:.08em}}
 .vc-noscript{margin:10px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--muted)}
 @media (max-width:389px){.vc-row{gap:8px}.vc-row .k{width:78px}.vc-row .v{font-size:13.5px}}
 @media (max-width:350px){.vc-row{gap:8px}.vc-row .k{width:74px;font-size:10px}.vc-row .k::before{margin-right:5px}.vc-row .v{font-size:12.5px}.vc-row .ic{width:14px;height:14px}.vc-body{padding:14px 12px 12px}.vc-btn{letter-spacing:.08em;font-size:11px}.vc-role{font-size:12.5px}}
@@ -947,6 +950,7 @@ a{color:inherit;text-decoration:none}
 				<a class="vc-btn vc-btn--primary" href="#" data-h="d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.500 20c.6-3.500 3.200-5.500 6.500-5.500 1.300 0 2.500.3 3.500.9M18 14v6M15 17h6"/></svg>Salva in rubrica</a>
 				<a class="vc-btn" href="#" data-h="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a1.500 1.500 0 0 1-1.600 1.500C10.500 18.300 5.700 13.500 5 5.100a1.500 1.500 0 0 1 1.500-1.600z"/></svg>Chiama</a>
 				<a class="vc-btn vc-btn--wa" href="#" data-h="wa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.400-4.200A8 8 0 1 1 8.300 18.800z"/><path d="M9 10.500h6M9 13.500h3.500"/></svg>WhatsApp</a>
+				<a class="vc-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Vai al sito zaramella.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.900 5.200 3.900 8.500s-1.300 6.100-3.900 8.500c-2.600-2.400-3.900-5.200-3.900-8.500s1.300-6.100 3.900-8.500z"/></svg>WWW</a>
 			</div>
 		</div>
 	</div>
