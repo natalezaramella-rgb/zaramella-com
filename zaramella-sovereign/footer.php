@@ -61,6 +61,8 @@
 	</div>
 </footer>
 
+<?php zs_mobile_bar(); // Barra mobile in fondo pagina (functions.php), aggiunta l'08/12/2026 19:45. ?>
+
 <a href="#" class="whatsapp-fab" data-wa="<?php echo esc_attr( zs_whatsapp_url_encoded() ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Scrivici su WhatsApp">
 	<?php zs_whatsapp_icon( 30 ); ?>
 </a>

@@ -176,6 +176,21 @@ CRONOLOGIA VERSIONI PRECEDENTI (riassunto)
   come segnaposto nascosti, così i link già in giro funzionano.
   Su mobile ridotto lo spazio sopra il claim.
 
+- 08/12/2026 19:45 (v1.3.0): in home restano quattro box prodotto
+  (WMS-Android, ZPlanner, Zequa, AgenziaRete) piu' il box "Tutti i
+  prodotti" che porta alla nuova pagina indice /prodotti/ (modello di
+  pagina "Prodotti — indice", page-templates/prodotti.php). L'elenco
+  resta unico in zs_products() di functions.php: 'home' => true decide
+  quali prodotti compaiono in home; aggiunto il prodotto WP MCP.
+  Su mobile nuova barra fissa in fondo pagina con le icone di
+  Consulenza, Software, Sovranita', Prodotti (pagina indice), Contatto
+  e vCard (/vcard/); il pulsante WhatsApp sale sopra la barra.
+  Corretto il menu mobile: il pannello restava alto 72px e le voci
+  uscivano senza sfondo sopra il testo della pagina.
+  Da questa versione i sorgenti stanno su GitHub
+  (natalezaramella-rgb/zaramella-com, ramo theme) e lo ZIP da
+  installare nell'archivio wp-plugins-repo, cartella themes/.
+
 NOTE SULLA PROTEZIONE ANTI-BOT (v1.1.4)
 --------------------------------------------
 - Se in futuro installi un plugin di cache a pagina intera (es. WP

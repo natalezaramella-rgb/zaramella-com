@@ -5,7 +5,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'ZS_VERSION', '1.2.7' );
+define( 'ZS_VERSION', '1.3.0' );
 
 // Numero WhatsApp e messaggio precompilato per i pulsanti "Scrivici su WhatsApp".
 // Per cambiarli in futuro, modifica solo queste due righe.
@@ -341,11 +341,16 @@ add_action( 'wp_head', 'zs_singular_seo_meta_tags', 1 );
  * Elenco unico dei prodotti (aggiunto 24/11/2026 17:04): usato dalla sezione
  * Prodotti della home, dal footer e dal JSON-LD. Per aggiungere un prodotto
  * basta una voce qui (nome, indirizzo, etichetta, testo, tracciato SVG dell'icona).
+ *
+ * Aggiornato l'08/12/2026 19:45 (v1.3.0): le voci con 'home' => true sono i
+ * box mostrati in homepage; tutte le voci compaiono nella pagina indice
+ * /prodotti/ (modello page-templates/prodotti.php), nel footer e nel JSON-LD.
  */
 function zs_products() {
 	return array(
 		array(
 			'name'  => 'WMS-Android',
+			'home'  => true,
 			'url'   => '/wms-android/',
 			'label' => 'Android · Magazzino',
 			'text'  => 'Il magazzino sta nel telefono: giacenze, movimenti e liste di prelievo, anche offline.',
@@ -353,6 +358,7 @@ function zs_products() {
 		),
 		array(
 			'name'  => 'ZPlanner',
+			'home'  => true,
 			'url'   => '/zplanner/',
 			'label' => 'Produzione',
 			'text'  => 'APS a capacità finita: il piano di produzione calcolato sulla capacità reale delle risorse.',
@@ -360,6 +366,7 @@ function zs_products() {
 		),
 		array(
 			'name'  => 'Zequa',
+			'home'  => true,
 			'url'   => '/zequa/',
 			'label' => 'Prenotazioni',
 			'text'  => 'Prenotazione di servizi a capacità finita: i primi orari in cui persone e risorse sono davvero libere.',
@@ -367,6 +374,7 @@ function zs_products() {
 		),
 		array(
 			'name'  => 'AgenziaRete',
+			'home'  => true,
 			'url'   => '/agenzia-rete/',
 			'label' => 'Agenzie assicurative',
 			'text'  => 'Fogli cassa, note spese, scadenze e comunicazioni tra sede e subagenzie, dentro WordPress.',
@@ -393,7 +401,118 @@ function zs_products() {
 			'text'  => 'Report, estrazioni in Excel, segnalazioni automatiche ed email Microsoft 365 smistate da regole.',
 			'icon'  => '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',
 		),
+		array(
+			'name'  => 'WP MCP',
+			'url'   => '/plugin-wp-mcp/',
+			'label' => 'WordPress · AI',
+			'text'  => 'Gestisci il tuo sito WordPress parlando con Claude: permessi a livelli, registro delle azioni e codice di sblocco per le operazioni di amministrazione.',
+			'icon'  => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+		),
 	);
+}
+
+/**
+ * Prodotti in homepage e pagina indice — aggiunto l'08/12/2026 19:45 (v1.3.0).
+ *
+ * zs_home_products(): solo i prodotti con 'home' => true (i box della home).
+ * zs_products_index_url(): indirizzo della pagina indice "Prodotti" (slug
+ * "prodotti"), oppure stringa vuota se la pagina non esiste o non e'
+ * pubblicata. In quel caso la home mostra tutti i prodotti come prima e la
+ * barra mobile punta alla sezione #prodotti: nessun link rotto.
+ */
+function zs_home_products() {
+	$list = array();
+	foreach ( zs_products() as $p ) {
+		if ( ! empty( $p['home'] ) ) {
+			$list[] = $p;
+		}
+	}
+	return $list;
+}
+
+function zs_products_index_url() {
+	static $url = null;
+	if ( null === $url ) {
+		$page = get_page_by_path( 'prodotti' );
+		$url  = ( $page && 'publish' === $page->post_status ) ? get_permalink( $page ) : '';
+	}
+	return $url;
+}
+
+/** Elenco di nomi in italiano: "A, B, C e D". */
+function zs_join_names( $names ) {
+	$names = array_values( $names );
+	$last  = array_pop( $names );
+	if ( ! $names ) {
+		return (string) $last;
+	}
+	return implode( ', ', $names ) . ' e ' . $last;
+}
+
+/**
+ * Barra mobile in fondo pagina — aggiunta l'08/12/2026 19:45 (v1.3.0).
+ *
+ * Sotto gli 860px mostra una barra fissa con le icone delle sezioni della
+ * home. "Prodotti" porta alla pagina indice /prodotti/ (non alla sezione) e
+ * "vCard" alla pagina /vcard/. Stili in style.css (.mobile-bar), sezione
+ * corrente evidenziata da assets/js/main.js. Richiamata da footer.php.
+ */
+function zs_mobile_bar() {
+	$index = zs_products_index_url();
+	$items = array(
+		array(
+			'id'    => 'consulenza',
+			'label' => 'Consulenza',
+			'url'   => home_url( '/#consulenza' ),
+			'icon'  => '<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="9" r="2.2"/><path d="M17 14.2a4.5 4.5 0 0 1 4 4.5V20"/>',
+		),
+		array(
+			'id'    => 'software',
+			'label' => 'Software',
+			'url'   => home_url( '/#software' ),
+			'icon'  => '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+		),
+		array(
+			'id'    => 'sovranita',
+			'label' => 'Sovranità',
+			'url'   => home_url( '/#sovranita' ),
+			'icon'  => '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l2.5 2.5M14.5 8.5l2 2"/>',
+		),
+		array(
+			'id'     => 'prodotti',
+			'label'  => 'Prodotti',
+			'url'    => $index ? $index : home_url( '/#prodotti' ),
+			'icon'   => '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+			'active' => is_page( 'prodotti' ),
+		),
+		array(
+			'id'    => 'contatto',
+			'label' => 'Contatto',
+			'url'   => home_url( '/#contatto' ),
+			'icon'  => '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+		),
+		array(
+			'id'    => 'vcard',
+			'label' => 'vCard',
+			'url'   => home_url( '/vcard/' ),
+			'icon'  => '<rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 9.5h4.5M14 12.5h4.5M14 15.5h3"/>',
+			'rel'   => 'nofollow',
+		),
+	);
+	echo '<nav class="mobile-bar" id="zs-mobile-bar" aria-label="Sezioni del sito">' . "\n";
+	foreach ( $items as $item ) {
+		$active = ! empty( $item['active'] );
+		printf(
+			'<a href="%1$s" data-section="%2$s"%3$s%4$s><svg viewBox="0 0 24 24" aria-hidden="true">%5$s</svg><span>%6$s</span></a>' . "\n",
+			esc_url( $item['url'] ),
+			esc_attr( $item['id'] ),
+			$active ? ' class="is-active" aria-current="page"' : '',
+			! empty( $item['rel'] ) ? ' rel="' . esc_attr( $item['rel'] ) . '"' : '',
+			$item['icon'], // SVG statico definito qui sopra.
+			esc_html( $item['label'] )
+		);
+	}
+	echo '</nav>' . "\n";
 }
 
 /**

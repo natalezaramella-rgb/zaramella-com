@@ -164,6 +164,29 @@
 			} );
 		}
 
+		/* ---------- Barra mobile: evidenzia la sezione al centro dello schermo (08/12/2026 19:45) ---------- */
+		var bar = document.getElementById( 'zs-mobile-bar' );
+		if ( bar && 'IntersectionObserver' in window ) {
+			var barLinks = {};
+			bar.querySelectorAll( 'a[data-section]' ).forEach( function ( a ) {
+				barLinks[ a.getAttribute( 'data-section' ) ] = a;
+			} );
+			var barIo = new IntersectionObserver( function ( entries ) {
+				entries.forEach( function ( entry ) {
+					var link = barLinks[ entry.target.id ];
+					if ( link ) {
+						link.classList.toggle( 'is-active', entry.isIntersecting );
+					}
+				} );
+			}, { rootMargin: '-45% 0px -45% 0px', threshold: 0 } );
+			Object.keys( barLinks ).forEach( function ( id ) {
+				var section = document.querySelector( 'section#' + id );
+				if ( section ) {
+					barIo.observe( section );
+				}
+			} );
+		}
+
 		/* ---------- Pannello AI: orario lavorativo, LIVE, percentuale, linee generate ---------- */
 
 		// Lun-Ven, 8:30-17:30 (ora locale del visitatore): fuori da questa fascia

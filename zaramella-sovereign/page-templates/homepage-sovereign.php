@@ -299,7 +299,7 @@ if ( have_posts() ) :
 		</div>
 	</section>
 
-	<!-- ============ PRODOTTI (aggiornato 24/11/2026 16:55) ============ -->
+	<!-- ============ PRODOTTI (aggiornato 24/11/2026 16:55; 08/12/2026 19:45: 4 box + box "Tutti i prodotti") ============ -->
 	<section class="section" id="prodotti">
 		<span id="wms-android" aria-hidden="true"></span>
 		<style>
@@ -314,8 +314,15 @@ if ( have_posts() ) :
 			.home-prod__more{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 			.home-prod__more::after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .25s ease}
 			.home-prod__card:hover .home-prod__more::after{transform:translateX(4px)}
+			.home-prod__card--all{grid-column:span 2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-color:var(--accent-dim);background:radial-gradient(120% 170% at 100% 0%,rgba(255,213,0,.15) 0%,rgba(255,213,0,0) 62%),var(--card-2);overflow:hidden}
+			.home-prod__card--all .home-prod__ico{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+			.home-prod__card--all .home-prod__label{color:var(--accent)}
+			.home-prod__card--all p{max-width:46ch}
+			.home-prod__all-main{display:block;min-width:0}
+			.home-prod__all-num{flex:none;font-family:var(--font-mono);font-weight:700;font-size:clamp(72px,10vw,128px);line-height:.78;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--accent-dim);transition:color .3s ease,-webkit-text-stroke-color .3s ease}
+			.home-prod__card--all:hover .home-prod__all-num{color:rgba(255,213,0,.10);-webkit-text-stroke-color:var(--accent)}
 			@media (max-width:1000px){.home-prod{grid-template-columns:repeat(2,1fr)}}
-			@media (max-width:680px){.home-prod{grid-template-columns:1fr}}
+			@media (max-width:680px){.home-prod{grid-template-columns:1fr}.home-prod__card--all{grid-column:auto;display:block;position:relative}.home-prod__all-num{position:absolute;top:28px;right:22px;font-size:56px}}
 		</style>
 		<div class="container">
 			<div class="section-grid-head reveal">
@@ -326,7 +333,14 @@ if ( have_posts() ) :
 				<p class="lede">Quello che hai letto qui sopra vale per i progetti su commessa: quel codice è tuo. Qui sotto trovi invece i prodotti che sviluppiamo e manteniamo noi.</p>
 			</div>
 			<div class="home-prod reveal">
-				<?php foreach ( zs_products() as $zs_p ) : // Elenco unico in functions.php (zs_products). ?>
+				<?php
+				// Con la pagina indice /prodotti/ pubblicata la home mostra solo i
+				// prodotti con 'home' => true e, in fondo, il box "Tutti i prodotti".
+				// Senza la pagina resta l'elenco completo, come prima.
+				$zs_index_url = zs_products_index_url();
+				$zs_home_list = $zs_index_url ? zs_home_products() : zs_products();
+				?>
+				<?php foreach ( $zs_home_list as $zs_p ) : // Elenco unico in functions.php (zs_products). ?>
 					<a class="home-prod__card" href="<?php echo esc_url( home_url( $zs_p['url'] ) ); ?>">
 						<span class="home-prod__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><?php echo $zs_p['icon']; // SVG statico definito in zs_products(). ?></svg></span>
 						<span class="home-prod__label"><?php echo esc_html( $zs_p['label'] ); ?></span>
@@ -335,6 +349,27 @@ if ( have_posts() ) :
 						<span class="home-prod__more">Scopri</span>
 					</a>
 				<?php endforeach; ?>
+				<?php if ( $zs_index_url ) : ?>
+					<?php
+					$zs_all_count = count( zs_products() );
+					$zs_others    = array();
+					foreach ( zs_products() as $zs_o ) {
+						if ( empty( $zs_o['home'] ) ) {
+							$zs_others[] = $zs_o['name'];
+						}
+					}
+					?>
+					<a class="home-prod__card home-prod__card--all" href="<?php echo esc_url( $zs_index_url ); ?>">
+						<span class="home-prod__all-main">
+							<span class="home-prod__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span>
+							<span class="home-prod__label">Indice · <?php echo esc_html( $zs_all_count ); ?> prodotti</span>
+							<h3>Tutti i prodotti</h3>
+							<p><?php echo esc_html( $zs_others ? 'Ci sono anche ' . zs_join_names( $zs_others ) . ': l\'elenco completo in una pagina.' : 'L\'elenco completo in una pagina.' ); ?></p>
+							<span class="home-prod__more">Vedi tutti</span>
+						</span>
+						<span class="home-prod__all-num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $zs_all_count ) ); ?></span>
+					</a>
+				<?php endif; ?>
 			</div>
 		</div>
 	</section>
