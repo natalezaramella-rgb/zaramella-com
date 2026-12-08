@@ -5,7 +5,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'ZS_VERSION', '1.3.3' );
+define( 'ZS_VERSION', '1.4.0' );
 
 // Numero WhatsApp e messaggio precompilato per i pulsanti "Scrivici su WhatsApp".
 // Per cambiarli in futuro, modifica solo queste due righe.
@@ -31,6 +31,7 @@ function zs_whatsapp_url_encoded() {
 
 require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/content.php';
+require_once get_template_directory() . '/inc/prodotti.php'; // Pagine prodotto: icone e illustrazioni (v1.4.0, 08/12/2026 23:05).
 
 /** Setup tema */
 function zs_setup() {
@@ -327,6 +328,11 @@ function zs_singular_seo_meta_tags() {
 	}
 	$description = get_post_meta( get_queried_object_id(), 'zs_seo_description', true );
 	if ( ! $description ) {
+		// 08/12/2026 23:05 (v1.4.0): in mancanza del campo dedicato vale il
+		// riassunto della pagina, che si puo' scrivere anche via WP MCP.
+		$description = trim( wp_strip_all_tags( (string) get_post_field( 'post_excerpt', get_queried_object_id() ) ) );
+	}
+	if ( ! $description ) {
 		return;
 	}
 	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
@@ -407,6 +413,14 @@ function zs_products() {
 			'label' => 'WordPress · AI',
 			'text'  => 'Gestisci il tuo sito WordPress parlando con Claude: permessi a livelli, registro delle azioni e codice di sblocco per le operazioni di amministrazione.',
 			'icon'  => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+		),
+		// Aggiunto l'08/12/2026 23:05 (v1.4.0).
+		array(
+			'name'  => 'ZNfcLink',
+			'url'   => '/znfclink/',
+			'label' => 'Android · NFC',
+			'text'  => 'Il telefono diventa un tag NFC con il tuo link: chi avvicina il suo lo apre senza installare niente. Con QR code di riserva.',
+			'icon'  => '<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M8 17.5h2"/><path d="M17 9a4.5 4.5 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/>',
 		),
 	);
 }

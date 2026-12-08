@@ -205,6 +205,16 @@ CRONOLOGIA VERSIONI PRECEDENTI (riassunto)
   assets/img/vcard-qr.png (ritagliata dai bordi neri); per cambiarla
   basta sostituire quel file.
 
+- 08/12/2026 23:05 (v1.4.0): nuovo prodotto ZNfcLink nell'elenco
+  (zs_products), quindi nella pagina /prodotti/, nel footer e nei dati
+  strutturati. Le pagine prodotto si possono ora scrivere anche via WP
+  MCP: gli stili .zp-* stanno in style.css, l'animazione di comparsa in
+  main.js, icone e illustrazioni si richiamano con gli shortcode
+  [zs_ico nome] e [zs_art nome] (elenchi in inc/prodotti.php). Le
+  pagine prodotto gia' pubblicate non cambiano. Se il campo
+  zs_seo_description e' vuoto, la meta description e' il Riassunto
+  della pagina.
+
 NOTE SULLA PROTEZIONE ANTI-BOT (v1.1.4)
 --------------------------------------------
 - Se in futuro installi un plugin di cache a pagina intera (es. WP
