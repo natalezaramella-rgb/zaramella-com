@@ -50,6 +50,13 @@ function zs_zp_icons() {
 		'users'       => '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.1.8 3.5 2.9 3.5 5.7"/>',
 		'store'       => '<path d="M4 11v9h16v-9"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/>',
 		'link'        => '<path d="M9 15l6-6"/><path d="M11 6l1-1a4 4 0 1 1 6 6l-1 1"/><path d="M13 18l-1 1a4 4 0 1 1-6-6l1-1"/>',
+		// Aggiunte l'08/12/2026 (v1.5.0) per Kiosk Launcher.
+		'apps'        => '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+		'eye'         => '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+		'restart'     => '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/>',
+		'tablet'      => '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M11 16h2"/>',
+		'hint'        => '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+		'switch'      => '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
 	);
 }
 
@@ -95,6 +102,42 @@ function zs_zp_arts() {
 			. '<rect x="222" y="131" width="68" height="5" fill="#1e2939"/>'
 			. '<rect x="222" y="142" width="44" height="5" fill="#1e2939"/>'
 			. '<rect x="222" y="162" width="76" height="20" fill="none" stroke="#1e2939"/>'
+			. '</svg>',
+		// Kiosk Launcher (v1.5.0): un tablet con la griglia delle app, le abilitate
+		// accese e le altre spente con il lucchetto, la tessera Kiosk e il guardiano
+		// che scorre la griglia; a destra il pannello amministratore con la password.
+		'kiosk' => '<svg viewBox="0 0 360 230" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+			. '<rect x="14" y="14" width="332" height="202" fill="none" stroke="#1e2939"/>'
+			. '<rect x="30" y="34" width="200" height="162" rx="10" fill="#0a0c10" stroke="#e1e7ef" stroke-opacity=".8" stroke-width="1.5"/>'
+			. '<rect x="118" y="40" width="24" height="3" rx="1.5" fill="#1e2939"/>'
+			. '<rect x="46" y="56" width="34" height="34" fill="#ffd500"/>'
+			. '<path d="M57 74v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#0a0c10" stroke-width="2"/>'
+			. '<rect x="54" y="73" width="18" height="11" fill="#0a0c10"/>'
+			. '<rect class="zp-cell" style="animation-delay:0s" x="92" y="56" width="34" height="34" fill="rgba(255,213,0,.12)" stroke="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:.5s" x="138" y="56" width="34" height="34" fill="rgba(255,213,0,.12)" stroke="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:1s" x="184" y="56" width="34" height="34" fill="rgba(255,213,0,.12)" stroke="#ffd500"/>'
+			. '<rect x="46" y="102" width="34" height="34" fill="none" stroke="#1e2939"/>'
+			. '<rect x="92" y="102" width="34" height="34" fill="none" stroke="#1e2939"/>'
+			. '<rect x="138" y="102" width="34" height="34" fill="none" stroke="#1e2939"/>'
+			. '<rect x="184" y="102" width="34" height="34" fill="none" stroke="#1e2939"/>'
+			. '<path d="M59 122v-3a4 4 0 0 1 8 0v3M105 122v-3a4 4 0 0 1 8 0v3M151 122v-3a4 4 0 0 1 8 0v3M197 122v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#5c6b82" stroke-width="1.5"/>'
+			. '<path d="M57 122h12v7H57zM103 122h12v7h-12zM149 122h12v7h-12zM195 122h12v7h-12z" fill="#5c6b82"/>'
+			. '<rect x="46" y="148" width="34" height="34" fill="none" stroke="#1e2939"/>'
+			. '<rect x="92" y="148" width="34" height="34" fill="none" stroke="#1e2939"/>'
+			. '<rect class="zp-scan" x="40" y="52" width="2" height="134" fill="#ffd500" opacity=".5"/>'
+			. '<rect x="248" y="34" width="84" height="162" fill="#10141c" stroke="#1e2939"/>'
+			. '<rect x="260" y="50" width="48" height="6" fill="#e1e7ef" opacity=".85"/>'
+			. '<rect x="260" y="68" width="60" height="16" fill="none" stroke="#ffd500"/>'
+			. '<circle class="zp-dot" cx="270" cy="76" r="2" fill="#ffd500"/>'
+			. '<circle cx="279" cy="76" r="2" fill="#ffd500"/>'
+			. '<circle cx="288" cy="76" r="2" fill="#ffd500"/>'
+			. '<circle cx="297" cy="76" r="2" fill="#ffd500"/>'
+			. '<rect x="260" y="96" width="60" height="5" fill="#5c6b82"/>'
+			. '<rect x="260" y="108" width="44" height="5" fill="#5c6b82"/>'
+			. '<rect x="260" y="128" width="60" height="1" fill="#1e2939"/>'
+			. '<rect x="260" y="140" width="60" height="12" fill="#1e2939"/>'
+			. '<rect class="zp-bar" x="260" y="140" width="60" height="12" fill="#ffd500" opacity=".85"/>'
+			. '<rect x="260" y="160" width="60" height="12" fill="none" stroke="#1e2939"/>'
 			. '</svg>',
 	);
 }

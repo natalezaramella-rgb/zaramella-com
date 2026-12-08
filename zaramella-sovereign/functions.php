@@ -5,7 +5,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'ZS_VERSION', '1.4.0' );
+define( 'ZS_VERSION', '1.5.0' );
 
 // Numero WhatsApp e messaggio precompilato per i pulsanti "Scrivici su WhatsApp".
 // Per cambiarli in futuro, modifica solo queste due righe.
@@ -421,6 +421,14 @@ function zs_products() {
 			'label' => 'Android · NFC',
 			'text'  => 'Il telefono diventa un tag NFC con il tuo link: chi avvicina il suo lo apre senza installare niente. Con QR code di riserva.',
 			'icon'  => '<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M8 17.5h2"/><path d="M17 9a4.5 4.5 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/>',
+		),
+		// Aggiunto l'08/12/2026 (v1.5.0).
+		array(
+			'name'  => 'Kiosk Launcher',
+			'url'   => '/kiosk-launcher/',
+			'label' => 'Android · Kiosk',
+			'text'  => 'Telefoni e tablet Android che aprono solo le app scelte da te: il resto, Impostazioni comprese, resta bloccato da una password.',
+			'icon'  => '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h3v3H7zM14 9h3v3h-3z"/><path d="M11 16h2"/>',
 		),
 	);
 }

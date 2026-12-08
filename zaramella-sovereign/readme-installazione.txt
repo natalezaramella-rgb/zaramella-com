@@ -215,6 +215,12 @@ CRONOLOGIA VERSIONI PRECEDENTI (riassunto)
   zs_seo_description e' vuoto, la meta description e' il Riassunto
   della pagina.
 
+- 08/12/2026 (v1.5.0): nuovo prodotto Kiosk Launcher nell'elenco
+  (zs_products), quindi nella pagina /prodotti/, nel footer e nei dati
+  strutturati; la sua pagina ha slug kiosk-launcher. Nuove icone per le
+  pagine prodotto (apps, eye, restart, tablet, hint, switch) e nuova
+  illustrazione [zs_art kiosk].
+
 NOTE SULLA PROTEZIONE ANTI-BOT (v1.1.4)
 --------------------------------------------
 - Se in futuro installi un plugin di cache a pagina intera (es. WP
