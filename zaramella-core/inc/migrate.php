@@ -192,3 +192,78 @@ function zc_migrate_home_seo() {
 	}
 	return true;
 }
+
+/* -------------------------------------------------------------------------
+ * Passaggio al tema a blocchi: si esegue una sola volta, alla prima pagina
+ * servita con un tema diverso da Zaramella Sovereign.
+ * ---------------------------------------------------------------------- */
+
+function zc_maybe_switch_content() {
+	if ( zc_legacy_theme_active() || get_option( 'zc_switch_done' ) ) {
+		return;
+	}
+	// add_option fallisce se un'altra richiesta e' arrivata prima: niente doppioni.
+	if ( ! add_option( 'zc_switch_done', 'running', '', true ) ) {
+		return;
+	}
+	$log = array();
+	try {
+		$log = array_merge( $log, zc_switch_adopt_drafts() );
+		$log = array_merge( $log, zc_switch_convert_products() );
+	} catch ( \Throwable $e ) {
+		$log[] = 'ERRORE: ' . $e->getMessage();
+	}
+	update_option( 'zc_switch_log', $log, false );
+	update_option( 'zc_switch_done', gmdate( 'c' ), true );
+}
+add_action( 'init', 'zc_maybe_switch_content', 100 );
+
+/**
+ * Le bozze con indirizzo «<pagina>-nuova» sostituiscono il contenuto della
+ * pagina pubblicata «<pagina>» (che tiene id, indirizzo, SEO e revisioni) e
+ * finiscono nel cestino.
+ */
+function zc_switch_adopt_drafts() {
+	$log    = array();
+	$drafts = get_posts( array( 'post_type' => 'page', 'post_status' => 'draft', 'numberposts' => 50 ) );
+	$front  = (int) get_option( 'page_on_front' );
+	foreach ( $drafts as $draft ) {
+		if ( ! preg_match( '/^(.+)-nuova$/', (string) $draft->post_name, $m ) || '' === trim( $draft->post_content ) ) {
+			continue;
+		}
+		$target = get_page_by_path( $m[1] );
+		if ( ! $target || 'publish' !== $target->post_status ) {
+			continue;
+		}
+		if ( (int) $target->ID === $front ) {
+			$template = '';
+		} elseif ( get_post_meta( $target->ID, 'zc_prod_enabled', true ) ) {
+			$template = 'page-prodotto';
+		} else {
+			$template = 'page-libera';
+		}
+		if ( zc_save_page_content( $target->ID, $draft->post_content, $template ) ) {
+			wp_trash_post( $draft->ID );
+			$log[] = 'sostituita: ' . $target->post_name;
+		} else {
+			$log[] = 'NON sostituita: ' . $target->post_name;
+		}
+	}
+	return $log;
+}
+
+/** Converte in blocchi le pagine prodotto ancora nel vecchio formato HTML. */
+function zc_switch_convert_products() {
+	$log   = array();
+	$pages = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => 100, 'meta_key' => 'zc_prod_enabled', 'meta_value' => '1' ) );
+	$conv  = new ZC_ZP_Converter();
+	foreach ( $pages as $page ) {
+		$blocks = $conv->convert( $page->post_content );
+		if ( null === $blocks ) {
+			continue;
+		}
+		$ok    = zc_save_page_content( $page->ID, $blocks, 'page-prodotto' );
+		$log[] = ( $ok ? 'convertita: ' : 'NON convertita: ' ) . $page->post_name . ( $conv->warnings ? ' (' . implode( '; ', array_unique( $conv->warnings ) ) . ')' : '' );
+	}
+	return $log;
+}
