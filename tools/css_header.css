@@ -1,0 +1,17 @@
+/*
+Theme Name: Zaramella Base
+Theme URI: https://zaramella.com
+Author: Zaramella Consulting SRL
+Author URI: https://zaramella.com
+Description: Tema a blocchi di base per Zaramella Consulting: solo struttura, stile e componenti riusabili (pattern). I contenuti stanno in WordPress, le funzioni nel plugin Zaramella Core. Estetica scura in stile terminale.
+Version: 0.1.0
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 7.4
+Text Domain: zaramella-base
+*/
+
+/* Gli stili da "0" a "PAGINE PRODOTTO" arrivano dal tema Zaramella Sovereign
+   1.5.0, con gli stessi nomi di classe: cosi' le pagine gia' pubblicate
+   restano uguali. In fondo ci sono gli adattamenti per i blocchi. */
+
