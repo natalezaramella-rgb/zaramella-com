@@ -35,7 +35,7 @@ function zc_maybe_migrate() {
 	}
 	// Segnato subito: se un passo fallisce non viene ritentato a ogni pagina.
 	update_option( 'zc_migration_checked', ZC_VERSION, false );
-	foreach ( array( 'settings', 'products', 'home_seo' ) as $step ) {
+	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo' ) as $step ) {
 		if ( zc_migration_done( $step ) ) {
 			continue;
 		}
@@ -266,4 +266,25 @@ function zc_switch_convert_products() {
 		$log[] = ( $ok ? 'convertita: ' : 'NON convertita: ' ) . $page->post_name . ( $conv->warnings ? ' (' . implode( '; ', array_unique( $conv->warnings ) ) . ')' : '' );
 	}
 	return $log;
+}
+
+/** Title e description della pagina indice dei prodotti (prima li dava il modello del vecchio tema). */
+function zc_migrate_index_seo() {
+	$page = get_page_by_path( 'prodotti' );
+	if ( ! $page ) {
+		return true;
+	}
+	if ( '' === (string) get_post_meta( $page->ID, 'zs_seo_title', true ) ) {
+		update_post_meta( $page->ID, 'zs_seo_title', 'Prodotti: app, piattaforme e plugin | Zaramella' );
+	}
+	if ( '' === (string) get_post_meta( $page->ID, 'zs_seo_description', true ) ) {
+		$names = array();
+		foreach ( zc_products() as $p ) {
+			$names[] = $p['name'];
+		}
+		if ( $names ) {
+			update_post_meta( $page->ID, 'zs_seo_description', 'Tutti i prodotti di Zaramella Consulting: ' . zc_join_names( $names ) . '.' );
+		}
+	}
+	return true;
 }

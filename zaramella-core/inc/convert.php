@@ -324,7 +324,15 @@ function zc_save_page_content( $post_id, $content, $template = null ) {
 	if ( $had ) {
 		kses_remove_filters();
 	}
-	$r = wp_update_post( wp_slash( array( 'ID' => $post_id, 'post_content' => $content ) ), true );
+	// page_template va passato sempre: wp_update_post altrimenti rilegge quello
+	// vecchio e, se il tema attivo non lo ha, rifiuta l'aggiornamento a meta'.
+	$args = array( 'ID' => $post_id, 'post_content' => $content, 'page_template' => (string) $template );
+	if ( null === $template ) {
+		$current = (string) get_post_meta( $post_id, '_wp_page_template', true );
+		$valid   = wp_get_theme()->get_page_templates( get_post( $post_id ) );
+		$args['page_template'] = isset( $valid[ $current ] ) ? $current : '';
+	}
+	$r = wp_update_post( wp_slash( $args ), true );
 	if ( $had ) {
 		kses_init_filters();
 	}
