@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ZB_VERSION', '0.1.0' );
+define( 'ZB_VERSION', '0.1.1' );
 define( 'ZB_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap' );
 
 function zb_setup() {
