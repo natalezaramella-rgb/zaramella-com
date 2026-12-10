@@ -25,7 +25,7 @@ function zc_block_definitions() {
 	$defs = array(
 		'icon' => array(
 			'title'       => 'Icona',
-			'description' => 'Un\'icona lineare scelta dall\'elenco del sito.',
+			'description' => 'Un\'icona lineare scelta per nome: quelle del sito e i file SVG della libreria media.',
 			'dashicon'    => 'star-empty',
 			'fields'      => array(
 				'name' => array( 'type' => 'select', 'label' => 'Icona', 'default' => 'shield', 'options' => $icon_options ),
@@ -34,11 +34,24 @@ function zc_block_definitions() {
 		),
 		'art' => array(
 			'title'       => 'Illustrazione',
-			'description' => 'Un\'illustrazione del sito, anche animata.',
+			'description' => 'Un\'illustrazione del sito o un file SVG della libreria media, scelta per nome.',
 			'dashicon'    => 'format-image',
 			'fields'      => array(
 				'name' => array( 'type' => 'select', 'label' => 'Illustrazione', 'default' => 'ownership', 'options' => zc_arts() ),
 				'size' => array( 'type' => 'number', 'label' => 'Dimensione (px, 0 = automatica)', 'default' => 0 ),
+			),
+		),
+		'scheda' => array(
+			'title'       => 'Scheda prodotto',
+			'description' => 'Dichiara che la pagina è un prodotto e ne fissa i dati per gli elenchi. Non mostra nulla ai visitatori. Al salvataggio i dati passano alla scheda della pagina.',
+			'dashicon'    => 'id',
+			'fields'      => array(
+				'name'  => array( 'type' => 'text', 'label' => 'Nome breve (vuoto: titolo della pagina)', 'default' => '' ),
+				'label' => array( 'type' => 'text', 'label' => 'Etichetta', 'default' => '' ),
+				'text'  => array( 'type' => 'textarea', 'label' => 'Descrizione breve', 'default' => '' ),
+				'icon'  => array( 'type' => 'select', 'label' => 'Icona', 'default' => 'box', 'options' => $icon_options ),
+				'home'  => array( 'type' => 'toggle', 'label' => 'In evidenza in home', 'default' => false ),
+				'order' => array( 'type' => 'number', 'label' => 'Ordine (i numeri bassi vengono prima)', 'default' => 0 ),
 			),
 		),
 		'products' => array(
@@ -266,6 +279,14 @@ function zc_render_art( $atts ) {
 		return '';
 	}
 	return '<div ' . zc_wrap( 'zc-art zc-art--' . sanitize_html_class( zc_a( $atts, 'name', 'art' ) ) ) . '>' . $svg . '</div>';
+}
+
+function zc_render_scheda( $atts ) {
+	if ( ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return '';
+	}
+	$icon = zc_icon_svg( zc_a( $atts, 'icon', 'scheda' ), 22 );
+	return '<p ' . zc_wrap( 'zc-scheda-preview' ) . '>' . $icon . ' <strong>Scheda prodotto</strong> · ' . esc_html( zc_a( $atts, 'name', 'scheda' ) ) . ' · ' . esc_html( zc_a( $atts, 'label', 'scheda' ) ) . '<br><small>' . esc_html( zc_a( $atts, 'text', 'scheda' ) ) . '</small></p>';
 }
 
 function zc_render_products( $atts ) {

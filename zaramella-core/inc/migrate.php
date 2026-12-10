@@ -35,7 +35,7 @@ function zc_maybe_migrate() {
 	}
 	// Segnato subito: se un passo fallisce non viene ritentato a ogni pagina.
 	update_option( 'zc_migration_checked', ZC_VERSION, false );
-	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo' ) as $step ) {
+	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo', 'svg_library', 'svg_slugs' ) as $step ) {
 		if ( zc_migration_done( $step ) ) {
 			continue;
 		}
@@ -290,6 +290,35 @@ function zc_migrate_index_seo() {
 		}
 		if ( $names ) {
 			update_post_meta( $page->ID, 'zs_seo_description', 'Tutti i prodotti di Zaramella Consulting: ' . zc_join_names( $names ) . '.' );
+		}
+	}
+	return true;
+}
+
+/**
+ * Fino alla 0.4.0 questo passo copiava nella libreria media i disegni che
+ * stavano nel plugin. Ora il plugin non ne contiene: resta solo il nome del
+ * passo, gia' segnato come fatto sui siti aggiornati.
+ */
+function zc_migrate_svg_library() {
+	return true;
+}
+
+/**
+ * I file SVG creati con le prime versioni occupavano l'indirizzo /<nome>/:
+ * qui prendono un nome interno (zc-svg-<nome>) che non si scontra con le pagine.
+ */
+function zc_migrate_svg_slugs() {
+	global $wpdb;
+	foreach ( zc_library_svgs() as $name => $id ) {
+		$file = (string) get_post_meta( $id, '_wp_attached_file', true );
+		if ( 0 !== strpos( $file, ZC_SVG_DIR . '/' ) ) {
+			continue; // File caricati a mano: restano come sono.
+		}
+		$want = 'zc-svg-' . $name;
+		if ( get_post_field( 'post_name', $id ) !== $want ) {
+			$wpdb->update( $wpdb->posts, array( 'post_name' => $want ), array( 'ID' => $id ) );
+			clean_post_cache( $id );
 		}
 	}
 	return true;
