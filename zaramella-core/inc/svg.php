@@ -202,6 +202,9 @@ function zc_library_svgs( $reset = false ) {
 		'fields'         => 'ids',
 		'no_found_rows'  => true,
 	) );
+	if ( $ids ) {
+		update_meta_cache( 'post', $ids ); // Una sola lettura per tutti i file.
+	}
 	foreach ( $ids as $id ) {
 		$file = (string) get_post_meta( $id, '_wp_attached_file', true );
 		$name = zc_svg_name( preg_replace( '/\.svg$/i', '', basename( $file ) ) );
@@ -224,13 +227,13 @@ function zc_library_svg( $name ) {
 	if ( ! $path || ! is_readable( $path ) || filesize( $path ) > 60000 ) {
 		return '';
 	}
-	$raw   = (string) file_get_contents( $path );
-	$hash  = md5( $raw );
+	// La versione pulita resta in memoria finche' il file non cambia.
+	$hash  = filemtime( $path ) . '-' . filesize( $path );
 	$cache = get_post_meta( $id, '_zc_svg_clean', true );
 	if ( is_array( $cache ) && isset( $cache['hash'], $cache['svg'] ) && $cache['hash'] === $hash ) {
 		return $cache['svg'];
 	}
-	$clean = zc_sanitize_svg( $raw, true );
+	$clean = zc_sanitize_svg( (string) file_get_contents( $path ), true );
 	update_post_meta( $id, '_zc_svg_clean', wp_slash( array( 'hash' => $hash, 'svg' => $clean ) ) );
 	return $clean;
 }
@@ -244,9 +247,14 @@ function zc_library_svg_sized( $name, $size = 0 ) {
 	$attrs = preg_replace( '~\s(?:xmlns|aria-hidden)="[^"]*"~i', '', $m[1] );
 	$size  = (int) $size;
 	if ( $size > 0 ) {
-		$size  = max( 8, min( 1200, $size ) );
+		// La dimensione chiesta e' la larghezza; l'altezza segue le proporzioni del disegno.
+		$size   = max( 8, min( 1200, $size ) );
+		$height = $size;
+		if ( preg_match( '~\sviewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"~', $attrs, $vb ) && (float) $vb[1] > 0 ) {
+			$height = (int) round( $size * (float) $vb[2] / (float) $vb[1] );
+		}
 		$attrs = preg_replace( '~\s(?:width|height)="[^"]*"~i', '', $attrs );
-		$attrs = ' width="' . $size . '" height="' . $size . '"' . $attrs;
+		$attrs = ' width="' . $size . '" height="' . $height . '"' . $attrs;
 	}
 	if ( false === stripos( $attrs, 'aria-label' ) ) {
 		$attrs .= ' aria-hidden="true"';
@@ -276,6 +284,7 @@ function zc_library_store( $name, $file_markup ) {
 	if ( false === file_put_contents( $path, $file_markup ) ) {
 		return 0;
 	}
+	clearstatcache( true, $path );
 	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_wp_attached_file', 'meta_value' => $rel, 'posts_per_page' => 1, 'fields' => 'ids', 'no_found_rows' => true ) );
 	if ( $found ) {
 		$id = (int) $found[0];

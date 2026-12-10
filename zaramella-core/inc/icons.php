@@ -6,8 +6,21 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-/** Tutte le icone lineari 24x24: nome => tracciati SVG. */
+/** Tutte le icone lineari 24x24: nome => tracciati SVG (vuoto per i file della libreria). */
 function zc_icons() {
+	$all = zc_builtin_icons();
+	// I disegni della libreria media compaiono negli elenchi con il loro nome.
+	foreach ( array_keys( zc_library_svgs() ) as $lib ) {
+		if ( ! isset( $all[ $lib ] ) ) {
+			$all[ $lib ] = '';
+		}
+	}
+	ksort( $all );
+	return $all;
+}
+
+/** Le icone ancora contenute nel plugin. */
+function zc_builtin_icons() {
 	static $all = null;
 	if ( null !== $all ) {
 		return $all;
@@ -43,13 +56,6 @@ function zc_icons() {
 	);
 	// Le icone delle pagine prodotto vincono sulle omonime piu' vecchie.
 	$all = array_merge( zc_line_icons(), zc_zp_icons(), $extra );
-	// I disegni della libreria media compaiono negli elenchi con il loro nome.
-	foreach ( array_keys( zc_library_svgs() ) as $lib ) {
-		if ( ! isset( $all[ $lib ] ) ) {
-			$all[ $lib ] = '';
-		}
-	}
-	ksort( $all );
 	return $all;
 }
 
@@ -106,6 +112,11 @@ function zc_art_svg( $name, $size = 0 ) {
 	if ( '' !== $lib ) {
 		return $lib;
 	}
+	return zc_builtin_art_svg( $name, $size );
+}
+
+/** Illustrazione ancora contenuta nel plugin. */
+function zc_builtin_art_svg( $name, $size = 0 ) {
 	ob_start();
 	switch ( $name ) {
 		case 'ownership':

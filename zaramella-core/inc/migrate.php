@@ -35,7 +35,7 @@ function zc_maybe_migrate() {
 	}
 	// Segnato subito: se un passo fallisce non viene ritentato a ogni pagina.
 	update_option( 'zc_migration_checked', ZC_VERSION, false );
-	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo' ) as $step ) {
+	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo', 'svg_library' ) as $step ) {
 		if ( zc_migration_done( $step ) ) {
 			continue;
 		}
@@ -293,4 +293,38 @@ function zc_migrate_index_seo() {
 		}
 	}
 	return true;
+}
+
+/**
+ * Copia nella libreria media, come file SVG, tutte le icone e le
+ * illustrazioni che stavano nel plugin. Non tocca i nomi gia' presenti.
+ * Riesce solo se alla fine ogni disegno ha il suo file.
+ */
+function zc_migrate_svg_library() {
+	if ( ! function_exists( 'zc_builtin_icons' ) ) {
+		return true; // Il plugin non contiene piu' disegni: niente da copiare.
+	}
+	$missing = 0;
+	foreach ( zc_builtin_icons() as $name => $inner ) {
+		$have = zc_library_svgs();
+		if ( isset( $have[ zc_svg_name( $name ) ] ) ) {
+			continue;
+		}
+		if ( ! zc_library_store( $name, zc_svg_icon_file( $inner ) ) ) {
+			$missing++;
+		}
+	}
+	foreach ( array_keys( zc_builtin_arts() ) as $name ) {
+		$have = zc_library_svgs();
+		if ( isset( $have[ zc_svg_name( $name ) ] ) ) {
+			continue;
+		}
+		if ( ! zc_library_store( $name, zc_svg_art_file( zc_builtin_art_svg( $name ) ) ) ) {
+			$missing++;
+		}
+	}
+	if ( $missing ) {
+		error_log( 'Zaramella Core, libreria SVG: ' . $missing . ' disegni non copiati.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+	}
+	return 0 === $missing;
 }
