@@ -21,6 +21,9 @@ class ZC_ZP_Converter {
 
 	public function __construct() {
 		foreach ( zc_icons() as $name => $inner ) {
+			if ( '' === $inner ) {
+				continue; // Disegno della libreria media: non ha un tracciato nel plugin.
+			}
 			$this->icon_index[ $this->squash( $inner ) ] = $name;
 		}
 	}
