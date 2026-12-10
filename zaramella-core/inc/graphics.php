@@ -254,6 +254,22 @@ function zc_zp_icons() {
 		'tablet'      => '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M11 16h2"/>',
 		'hint'        => '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
 		'switch'      => '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+		// Aggiunte il 10/12/2026 (0.2.2) per ZSheets.
+		'sheet'       => '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14.5h18M9 9v11M15 9v11"/>',
+		'formula'     => '<path d="M10.5 5.2C8.3 4.6 7 5.8 6.7 8L5.2 19"/><path d="M3.8 11h5.2"/><path d="M13 11.5l6 7.5M19 11.5l-6 7.5"/>',
+		'upload'      => '<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+		'filter'      => '<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/>',
+		'pivot'       => '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 9v12"/><path d="M13 17.5h4.5V13M17.5 17.5l-4.5-4.5"/>',
+		'chart'       => '<path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="16.5" y="10" width="3" height="7"/>',
+		'book'        => '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
+		'history'     => '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4.5l3 2"/>',
+		'alert'       => '<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.3v.2"/>',
+		'database'    => '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+		'feed'        => '<circle cx="6" cy="18" r="1.6"/><path d="M4.5 11.5a8 8 0 0 1 8 8M4.5 5A14.5 14.5 0 0 1 19 19.5"/>',
+		'columns'     => '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16"/>',
+		'folder'      => '<path d="M3 7V5h6l2 2h10v12H3z"/>',
+		'tree'        => '<path d="M4 5h8M9 12h11M9 19h11"/><path d="M5.5 5v14H9M5.5 12H9"/>',
+		'sum'         => '<path d="M17 6.5V4.5H6.5l6 7.5-6 7.5H17v-2"/>',
 	);
 }
 
@@ -335,6 +351,55 @@ function zc_zp_arts() {
 			. '<rect x="260" y="140" width="60" height="12" fill="#1e2939"/>'
 			. '<rect class="zp-bar" x="260" y="140" width="60" height="12" fill="#ffd500" opacity=".85"/>'
 			. '<rect x="260" y="160" width="60" height="12" fill="none" stroke="#1e2939"/>'
+			. '</svg>',
+		// ZSheets (0.2.2): a sinistra il file Excel con la griglia e la colonna
+		// delle formule; al centro il passaggio; a destra l'applicazione con il
+		// menu dei file e dei fogli, la barra della formula, la griglia e il totale.
+		'zsheets' => '<svg viewBox="0 0 360 230" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+			. '<rect x="14" y="14" width="332" height="202" fill="none" stroke="#1e2939"/>'
+			. '<path d="M30 40h84l22 22v128H30z" fill="#0a0c10" stroke="#e1e7ef" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/>'
+			. '<path d="M114 40v22h22" fill="none" stroke="#e1e7ef" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/>'
+			. '<rect x="40" y="50" width="18" height="18" fill="#ffd500"/>'
+			. '<path d="M45 55l8 8M53 55l-8 8" fill="none" stroke="#0a0c10" stroke-width="2.2" stroke-linecap="round"/>'
+			. '<rect x="66" y="53" width="34" height="5" fill="#e1e7ef" opacity=".85"/>'
+			. '<rect x="66" y="62" width="22" height="4" fill="#5c6b82"/>'
+			. '<rect x="40" y="80" width="84" height="18" fill="#131822"/>'
+			. '<path d="M40 80h84M40 98h84M40 116h84M40 134h84M40 152h84M40 170h84M40 80v90M68 80v90M96 80v90M124 80v90" fill="none" stroke="#1e2939"/>'
+			. '<rect x="45" y="87" width="16" height="4" fill="#8fa2bc"/><rect x="73" y="87" width="14" height="4" fill="#8fa2bc"/><rect x="101" y="87" width="16" height="4" fill="#ffd500"/>'
+			. '<rect x="45" y="105" width="18" height="4" fill="#5c6b82"/><rect x="73" y="105" width="12" height="4" fill="#5c6b82"/>'
+			. '<rect x="45" y="123" width="14" height="4" fill="#5c6b82"/><rect x="73" y="123" width="16" height="4" fill="#5c6b82"/>'
+			. '<rect x="45" y="141" width="17" height="4" fill="#5c6b82"/><rect x="73" y="141" width="10" height="4" fill="#5c6b82"/>'
+			. '<rect x="45" y="159" width="12" height="4" fill="#5c6b82"/><rect x="73" y="159" width="15" height="4" fill="#5c6b82"/>'
+			. '<rect class="zp-cell" style="animation-delay:0s" x="101" y="104" width="18" height="6" fill="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:.3s" x="101" y="122" width="18" height="6" fill="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:.6s" x="101" y="140" width="18" height="6" fill="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:.9s" x="101" y="158" width="18" height="6" fill="#ffd500"/>'
+			. '<path class="zp-cell" style="animation-delay:1.2s" d="M148 105l10 10-10 10" fill="none" stroke="#ffd500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+			. '<path class="zp-cell" style="animation-delay:1.5s" d="M160 105l10 10-10 10" fill="none" stroke="#ffd500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+			. '<path class="zp-cell" style="animation-delay:1.8s" d="M172 105l10 10-10 10" fill="none" stroke="#ffd500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+			. '<rect x="196" y="40" width="136" height="150" fill="#10141c" stroke="#5c6b82" stroke-width="1.5"/>'
+			. '<path d="M196 54h136M232 54v136" fill="none" stroke="#1e2939"/>'
+			. '<circle cx="204" cy="47" r="1.8" fill="#5c6b82"/><circle cx="211" cy="47" r="1.8" fill="#5c6b82"/><circle cx="218" cy="47" r="1.8" fill="#5c6b82"/>'
+			. '<rect x="202" y="62" width="24" height="5" fill="#e1e7ef" opacity=".85"/>'
+			. '<rect x="199" y="71" width="2" height="8" fill="#ffd500"/><rect x="208" y="73" width="18" height="4" fill="#ffd500"/>'
+			. '<rect x="208" y="83" width="15" height="4" fill="#5c6b82"/><rect x="208" y="93" width="18" height="4" fill="#5c6b82"/>'
+			. '<rect x="202" y="108" width="22" height="5" fill="#5c6b82"/>'
+			. '<rect x="208" y="119" width="16" height="4" fill="#1e2939"/><rect x="208" y="129" width="13" height="4" fill="#1e2939"/>'
+			. '<rect x="240" y="62" width="84" height="14" fill="rgba(255,213,0,.06)" stroke="#4d4200"/>'
+			. '<circle class="zp-dot" cx="248" cy="69" r="2.2" fill="#ffd500"/>'
+			. '<rect class="zp-bar" style="animation-delay:.6s" x="256" y="66" width="60" height="6" fill="#ffd500" opacity=".85"/>'
+			. '<rect x="240" y="86" width="84" height="16" fill="#131822"/>'
+			. '<path d="M240 86h84M240 102h84M240 118h84M240 134h84M240 150h84M240 86v64M268 86v64M296 86v64M324 86v64" fill="none" stroke="#1e2939"/>'
+			. '<rect x="245" y="92" width="16" height="4" fill="#8fa2bc"/><rect x="273" y="92" width="14" height="4" fill="#8fa2bc"/><rect x="301" y="92" width="16" height="4" fill="#ffd500"/>'
+			. '<rect x="245" y="108" width="18" height="4" fill="#e1e7ef" opacity=".7"/><rect x="273" y="108" width="12" height="4" fill="#e1e7ef" opacity=".7"/>'
+			. '<rect x="245" y="124" width="14" height="4" fill="#e1e7ef" opacity=".7"/><rect x="273" y="124" width="16" height="4" fill="#e1e7ef" opacity=".7"/>'
+			. '<rect x="245" y="140" width="17" height="4" fill="#e1e7ef" opacity=".7"/><rect x="273" y="140" width="10" height="4" fill="#e1e7ef" opacity=".7"/>'
+			. '<rect class="zp-cell" style="animation-delay:2.1s" x="301" y="107" width="18" height="6" fill="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:2.4s" x="301" y="123" width="18" height="6" fill="#ffd500"/>'
+			. '<rect class="zp-cell" style="animation-delay:2.7s" x="301" y="139" width="18" height="6" fill="#ffd500"/>'
+			. '<rect x="240" y="160" width="84" height="1" fill="#1e2939"/>'
+			. '<rect x="240" y="170" width="26" height="5" fill="#5c6b82"/>'
+			. '<rect class="zp-bar" style="animation-delay:1.6s" x="296" y="167" width="28" height="10" fill="#ffd500" opacity=".85"/>'
 			. '</svg>',
 	);
 }

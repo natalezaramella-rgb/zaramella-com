@@ -47,6 +47,12 @@ function zc_maybe_migrate() {
 			error_log( 'Zaramella Core, passaggio dati "' . $step . '": ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
 		}
 	}
+	// Schede dei prodotti aggiunti con questa versione (non tocca quelle gia' compilate).
+	try {
+		zc_apply_product_presets();
+	} catch ( \Throwable $e ) {
+		error_log( 'Zaramella Core, schede prodotto: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+	}
 	update_option( 'zc_migration_checked', ZC_VERSION, false );
 }
 add_action( 'init', 'zc_maybe_migrate', 99 );

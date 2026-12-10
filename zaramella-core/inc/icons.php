@@ -24,6 +24,7 @@ function zc_icons() {
 		'prod-wpmcp'       => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
 		'prod-znfclink'    => '<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M8 17.5h2"/><path d="M17 9a4.5 4.5 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/>',
 		'prod-kiosk'       => '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h3v3H7zM14 9h3v3h-3z"/><path d="M11 16h2"/>',
+		'prod-zsheets'     => '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14.5h18M9 4v16M15 9v11"/>',
 		// Barra mobile e navigazione.
 		'nav-consulenza'   => '<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="9" r="2.2"/><path d="M17 14.2a4.5 4.5 0 0 1 4 4.5V20"/>',
 		'nav-software'     => '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
@@ -69,6 +70,7 @@ function zc_arts() {
 		'no-fees'         => 'Nessun canone',
 		'znfclink'        => 'ZNfcLink (animata)',
 		'kiosk'           => 'Kiosk Launcher (animata)',
+		'zsheets'         => 'ZSheets (animata)',
 		'whatsapp'        => 'WhatsApp',
 		'flag-it'         => 'Bandiera italiana',
 		'flag-en'         => 'Bandiera inglese',
