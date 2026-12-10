@@ -47,12 +47,6 @@ function zc_maybe_migrate() {
 			error_log( 'Zaramella Core, passaggio dati "' . $step . '": ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
 		}
 	}
-	// Schede dei prodotti aggiunti con questa versione (non tocca quelle gia' compilate).
-	try {
-		zc_apply_product_presets();
-	} catch ( \Throwable $e ) {
-		error_log( 'Zaramella Core, schede prodotto: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
-	}
 	update_option( 'zc_migration_checked', ZC_VERSION, false );
 }
 add_action( 'init', 'zc_maybe_migrate', 99 );
@@ -142,42 +136,11 @@ function zc_migrate_qr_image() {
 	return (string) wp_get_attachment_url( $id );
 }
 
-/** Elenco dei prodotti com'era in zs_products() del tema 1.5.0: slug della pagina => scheda. */
-function zc_legacy_products() {
-	return array(
-		'wms-android'        => array( 'WMS-Android', 'Android · Magazzino', 'Il magazzino sta nel telefono: giacenze, movimenti e liste di prelievo, anche offline.', 'prod-wms', true ),
-		'zplanner'           => array( 'ZPlanner', 'Produzione', 'APS a capacità finita: il piano di produzione calcolato sulla capacità reale delle risorse.', 'prod-zplanner', true ),
-		'zequa'              => array( 'Zequa', 'Prenotazioni', 'Prenotazione di servizi a capacità finita: i primi orari in cui persone e risorse sono davvero libere.', 'prod-zequa', true ),
-		'agenzia-rete'       => array( 'AgenziaRete', 'Agenzie assicurative', 'Fogli cassa, note spese, scadenze e comunicazioni tra sede e subagenzie, dentro WordPress.', 'prod-agenziarete', true ),
-		'plugin-znotekeeper' => array( 'ZNoteKeeper', 'Lavoro riservato', 'Note, attività, progetti e password cifrati end-to-end in un\'unica app, sul tuo sito WordPress.', 'prod-znotekeeper', false ),
-		'corso-ai'           => array( 'Corso AI per PMI', 'Formazione', 'Il percorso di formazione sull\'intelligenza artificiale per le PMI, online sulla piattaforma ZLearningAI.', 'prod-corso', false ),
-		'plugin-redmine'     => array( 'Plugin per Redmine', 'Redmine', 'Report, estrazioni in Excel, segnalazioni automatiche ed email Microsoft 365 smistate da regole.', 'prod-redmine', false ),
-		'plugin-wp-mcp'      => array( 'WP MCP', 'WordPress · AI', 'Gestisci il tuo sito WordPress parlando con Claude: permessi a livelli, registro delle azioni e codice di sblocco per le operazioni di amministrazione.', 'prod-wpmcp', false ),
-		'znfclink'           => array( 'ZNfcLink', 'Android · NFC', 'Il telefono diventa un tag NFC con il tuo link: chi avvicina il suo lo apre senza installare niente. Con QR code di riserva.', 'prod-znfclink', false ),
-		'kiosk-launcher'     => array( 'Kiosk Launcher', 'Android · Kiosk', 'Telefoni e tablet Android che aprono solo le app scelte da te: il resto, Impostazioni comprese, resta bloccato da una password.', 'prod-kiosk', false ),
-	);
-}
-
-/** Compila la scheda prodotto sulle pagine che esistono gia'. */
+/**
+ * Le schede dei prodotti sono dati delle pagine: il plugin non ne contiene.
+ * Questo passo le compilava al passaggio dal vecchio tema; resta solo il nome.
+ */
 function zc_migrate_products() {
-	$order = 0;
-	foreach ( zc_legacy_products() as $slug => $p ) {
-		$order += 10;
-		$page   = get_page_by_path( $slug );
-		if ( ! $page || 'page' !== $page->post_type ) {
-			continue;
-		}
-		if ( metadata_exists( 'post', $page->ID, 'zc_prod_enabled' ) ) {
-			continue; // gia' compilata a mano: non si tocca.
-		}
-		update_post_meta( $page->ID, 'zc_prod_enabled', 1 );
-		update_post_meta( $page->ID, 'zc_prod_name', $p[0] );
-		update_post_meta( $page->ID, 'zc_prod_label', $p[1] );
-		update_post_meta( $page->ID, 'zc_prod_text', $p[2] );
-		update_post_meta( $page->ID, 'zc_prod_icon', $p[3] );
-		update_post_meta( $page->ID, 'zc_prod_home', $p[4] ? 1 : 0 );
-		update_post_meta( $page->ID, 'zc_prod_order', $order );
-	}
 	return true;
 }
 

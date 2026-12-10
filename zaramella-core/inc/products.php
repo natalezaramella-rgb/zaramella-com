@@ -86,48 +86,6 @@ function zc_products() {
 	return $list;
 }
 
-/**
- * Schede dei prodotti aggiunti dopo il passaggio dal vecchio tema:
- * slug della pagina => nome, etichetta, descrizione, icona, in evidenza, ordine.
- * La scheda si compila una volta sola, se la pagina non ne ha gia' una; da li'
- * in poi si modifica dal pannello «Scheda prodotto» dell'editor.
- */
-function zc_product_presets() {
-	return array(
-		'zsheets' => array( 'ZSheets', 'Excel · Applicazioni', 'Carichi i tuoi file Excel e ottieni un\'applicazione: fogli, formule e collegamenti diventano tabelle, maschere e permessi. Sui tuoi server.', 'prod-zsheets', false, 110 ),
-	);
-}
-
-/** Compila le schede dell'elenco qui sopra sulle pagine che esistono e non ne hanno una. */
-function zc_apply_product_presets() {
-	foreach ( zc_product_presets() as $slug => $p ) {
-		$page = get_page_by_path( $slug );
-		if ( ! $page || 'page' !== $page->post_type ) {
-			continue;
-		}
-		if ( metadata_exists( 'post', $page->ID, 'zc_prod_enabled' ) ) {
-			continue; // gia' compilata: non si tocca.
-		}
-		update_post_meta( $page->ID, 'zc_prod_enabled', 1 );
-		update_post_meta( $page->ID, 'zc_prod_name', $p[0] );
-		update_post_meta( $page->ID, 'zc_prod_label', $p[1] );
-		update_post_meta( $page->ID, 'zc_prod_text', $p[2] );
-		update_post_meta( $page->ID, 'zc_prod_icon', $p[3] );
-		update_post_meta( $page->ID, 'zc_prod_home', $p[4] ? 1 : 0 );
-		update_post_meta( $page->ID, 'zc_prod_order', (int) $p[5] );
-	}
-}
-
-/** Se la pagina di un prodotto dell'elenco viene creata o salvata dopo, la scheda arriva in quel momento. */
-function zc_product_preset_on_save( $post_id, $post ) {
-	$presets = zc_product_presets();
-	if ( ! $post || wp_is_post_revision( $post_id ) || ! isset( $presets[ $post->post_name ] ) ) {
-		return;
-	}
-	zc_apply_product_presets();
-}
-add_action( 'save_post_page', 'zc_product_preset_on_save', 10, 2 );
-
 /** Elenco di nomi in italiano: "A, B, C e D". */
 function zc_join_names( $names ) {
 	$names = array_values( $names );
