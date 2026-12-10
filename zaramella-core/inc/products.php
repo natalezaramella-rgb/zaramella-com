@@ -150,3 +150,52 @@ function zc_product_editor_assets() {
 	) );
 }
 add_action( 'enqueue_block_editor_assets', 'zc_product_editor_assets' );
+
+/**
+ * Blocco «Scheda prodotto»: se la pagina lo contiene, i suoi dati diventano
+ * la scheda della pagina. Serve a creare un prodotto scrivendo solo il
+ * contenuto (per esempio dal connettore WP MCP).
+ */
+function zc_find_block( $blocks, $name ) {
+	foreach ( $blocks as $block ) {
+		if ( $name === $block['blockName'] ) {
+			return $block;
+		}
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			$found = zc_find_block( $block['innerBlocks'], $name );
+			if ( $found ) {
+				return $found;
+			}
+		}
+	}
+	return null;
+}
+
+function zc_sync_scheda( $post ) {
+	$post = get_post( $post );
+	if ( ! $post || 'page' !== $post->post_type || false === strpos( $post->post_content, 'wp:zaramella/scheda' ) ) {
+		return;
+	}
+	$block = zc_find_block( parse_blocks( $post->post_content ), 'zaramella/scheda' );
+	if ( ! $block ) {
+		return;
+	}
+	$a = is_array( $block['attrs'] ) ? $block['attrs'] : array();
+	$s = function ( $key, $default = '' ) use ( $a ) {
+		return isset( $a[ $key ] ) ? sanitize_text_field( (string) $a[ $key ] ) : $default;
+	};
+	update_post_meta( $post->ID, 'zc_prod_enabled', 1 );
+	update_post_meta( $post->ID, 'zc_prod_name', wp_slash( $s( 'name' ) ) );
+	update_post_meta( $post->ID, 'zc_prod_label', wp_slash( $s( 'label' ) ) );
+	update_post_meta( $post->ID, 'zc_prod_text', wp_slash( $s( 'text' ) ) );
+	update_post_meta( $post->ID, 'zc_prod_icon', $s( 'icon', 'box' ) );
+	update_post_meta( $post->ID, 'zc_prod_home', empty( $a['home'] ) ? 0 : 1 );
+	update_post_meta( $post->ID, 'zc_prod_order', isset( $a['order'] ) ? (int) $a['order'] : 0 );
+}
+add_action( 'save_post_page', function ( $post_id ) {
+	zc_sync_scheda( $post_id );
+}, 20 );
+// Dall'editor i campi della scheda arrivano dopo il contenuto: il blocco vince.
+add_action( 'rest_after_insert_page', function ( $post ) {
+	zc_sync_scheda( $post );
+}, 20 );

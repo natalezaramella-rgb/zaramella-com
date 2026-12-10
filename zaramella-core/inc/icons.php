@@ -43,6 +43,12 @@ function zc_icons() {
 	);
 	// Le icone delle pagine prodotto vincono sulle omonime piu' vecchie.
 	$all = array_merge( zc_line_icons(), zc_zp_icons(), $extra );
+	// I disegni della libreria media compaiono negli elenchi con il loro nome.
+	foreach ( array_keys( zc_library_svgs() ) as $lib ) {
+		if ( ! isset( $all[ $lib ] ) ) {
+			$all[ $lib ] = '';
+		}
+	}
 	ksort( $all );
 	return $all;
 }
@@ -51,15 +57,30 @@ function zc_icons() {
 function zc_icon_svg( $name, $size = 24 ) {
 	$icons = zc_icons();
 	$name  = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $name ) );
-	if ( ! isset( $icons[ $name ] ) ) {
+	$size  = max( 8, min( 256, (int) $size ) );
+	// Un file della libreria media vince sul disegno del plugin.
+	$lib = zc_library_svg_sized( $name, $size );
+	if ( '' !== $lib ) {
+		return $lib;
+	}
+	if ( empty( $icons[ $name ] ) ) {
 		return '';
 	}
-	$size = max( 8, min( 256, (int) $size ) );
 	return '<svg width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $icons[ $name ] . '</svg>';
 }
 
 /** Illustrazioni: nome => etichetta leggibile. */
 function zc_arts() {
+	$arts = zc_builtin_arts();
+	foreach ( array_keys( zc_library_svgs() ) as $lib ) {
+		if ( ! isset( $arts[ $lib ] ) ) {
+			$arts[ $lib ] = $lib . ' (libreria media)';
+		}
+	}
+	return $arts;
+}
+
+function zc_builtin_arts() {
 	return array(
 		'ownership'       => 'Certificato di proprietà del codice',
 		'process-mapping' => 'Studio dei processi',
@@ -81,6 +102,10 @@ function zc_arts() {
 function zc_art_svg( $name, $size = 0 ) {
 	$name = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) $name ) );
 	$size = (int) $size;
+	$lib  = zc_library_svg_sized( $name, $size );
+	if ( '' !== $lib ) {
+		return $lib;
+	}
 	ob_start();
 	switch ( $name ) {
 		case 'ownership':
@@ -128,7 +153,7 @@ function zc_register_legacy_shortcodes() {
 		add_shortcode( 'zs_ico', function ( $atts ) use ( $name_of ) {
 			$icons = zc_icons();
 			$name  = $name_of( $atts );
-			return isset( $icons[ $name ] ) ? '<svg viewBox="0 0 24 24" aria-hidden="true">' . $icons[ $name ] . '</svg>' : '';
+			return ! empty( $icons[ $name ] ) ? '<svg viewBox="0 0 24 24" aria-hidden="true">' . $icons[ $name ] . '</svg>' : zc_library_svg_sized( $name, 24 );
 		} );
 	}
 	if ( ! shortcode_exists( 'zs_art' ) ) {
