@@ -20,7 +20,7 @@ class ZC_ZP_Converter {
 	private $icon_index = array();
 
 	public function __construct() {
-		foreach ( zc_icons() as $name => $inner ) {
+		foreach ( zc_icons( true ) as $name => $inner ) {
 			if ( '' === $inner ) {
 				continue; // Disegno della libreria media: non ha un tracciato nel plugin.
 			}

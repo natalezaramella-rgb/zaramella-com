@@ -4,8 +4,7 @@
  * Un disegno nuovo non richiede di aggiornare il plugin: sta nella libreria,
  * cartella uploads/zaramella-icone/, e si richiama per nome (il nome del
  * file) dai blocchi Icona e Illustrazione, dalla scheda prodotto, dal
- * workflow e dai menu. Un file della libreria vince su un disegno del plugin
- * con lo stesso nome.
+ * workflow e dai menu. Il plugin non contiene disegni propri.
  *
  * Come ci arriva un file:
  * - dalla bacheca, caricando un .svg (solo amministratori);
@@ -292,6 +291,7 @@ function zc_library_store( $name, $file_markup ) {
 	} else {
 		$id = wp_insert_attachment( array(
 			'post_title'     => $name,
+			'post_name'      => 'zc-svg-' . $name, // Non occupa l'indirizzo /<nome>/ del sito.
 			'post_mime_type' => 'image/svg+xml',
 			'post_status'    => 'inherit',
 		), $path, 0, false );
@@ -381,3 +381,22 @@ foreach ( array( 'add_attachment', 'delete_attachment', 'edit_attachment' ) as $
 		zc_library_svgs( true );
 	} );
 }
+
+/**
+ * I file SVG della libreria non hanno una pagina propria: l'indirizzo della
+ * «pagina allegato» risponde con un 404 e non compare nelle mappe del sito.
+ */
+function zc_svg_no_attachment_page() {
+	if ( is_attachment() && 'image/svg+xml' === get_post_mime_type( get_queried_object_id() ) ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+}
+add_action( 'template_redirect', 'zc_svg_no_attachment_page', 1 );
+
+// Niente reindirizzamento automatico da /<nome>/ alla pagina allegato.
+add_filter( 'redirect_canonical', function ( $redirect, $requested ) {
+	return is_attachment() && 'image/svg+xml' === get_post_mime_type( get_queried_object_id() ) ? false : $redirect;
+}, 10, 2 );

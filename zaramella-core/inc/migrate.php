@@ -35,7 +35,7 @@ function zc_maybe_migrate() {
 	}
 	// Segnato subito: se un passo fallisce non viene ritentato a ogni pagina.
 	update_option( 'zc_migration_checked', ZC_VERSION, false );
-	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo', 'svg_library' ) as $step ) {
+	foreach ( array( 'settings', 'products', 'home_seo', 'index_seo', 'svg_library', 'svg_slugs' ) as $step ) {
 		if ( zc_migration_done( $step ) ) {
 			continue;
 		}
@@ -296,35 +296,30 @@ function zc_migrate_index_seo() {
 }
 
 /**
- * Copia nella libreria media, come file SVG, tutte le icone e le
- * illustrazioni che stavano nel plugin. Non tocca i nomi gia' presenti.
- * Riesce solo se alla fine ogni disegno ha il suo file.
+ * Fino alla 0.4.0 questo passo copiava nella libreria media i disegni che
+ * stavano nel plugin. Ora il plugin non ne contiene: resta solo il nome del
+ * passo, gia' segnato come fatto sui siti aggiornati.
  */
 function zc_migrate_svg_library() {
-	if ( ! function_exists( 'zc_builtin_icons' ) ) {
-		return true; // Il plugin non contiene piu' disegni: niente da copiare.
-	}
-	$missing = 0;
-	foreach ( zc_builtin_icons() as $name => $inner ) {
-		$have = zc_library_svgs();
-		if ( isset( $have[ zc_svg_name( $name ) ] ) ) {
-			continue;
+	return true;
+}
+
+/**
+ * I file SVG creati con le prime versioni occupavano l'indirizzo /<nome>/:
+ * qui prendono un nome interno (zc-svg-<nome>) che non si scontra con le pagine.
+ */
+function zc_migrate_svg_slugs() {
+	global $wpdb;
+	foreach ( zc_library_svgs() as $name => $id ) {
+		$file = (string) get_post_meta( $id, '_wp_attached_file', true );
+		if ( 0 !== strpos( $file, ZC_SVG_DIR . '/' ) ) {
+			continue; // File caricati a mano: restano come sono.
 		}
-		if ( ! zc_library_store( $name, zc_svg_icon_file( $inner ) ) ) {
-			$missing++;
-		}
-	}
-	foreach ( array_keys( zc_builtin_arts() ) as $name ) {
-		$have = zc_library_svgs();
-		if ( isset( $have[ zc_svg_name( $name ) ] ) ) {
-			continue;
-		}
-		if ( ! zc_library_store( $name, zc_svg_art_file( zc_builtin_art_svg( $name ) ) ) ) {
-			$missing++;
+		$want = 'zc-svg-' . $name;
+		if ( get_post_field( 'post_name', $id ) !== $want ) {
+			$wpdb->update( $wpdb->posts, array( 'post_name' => $want ), array( 'ID' => $id ) );
+			clean_post_cache( $id );
 		}
 	}
-	if ( $missing ) {
-		error_log( 'Zaramella Core, libreria SVG: ' . $missing . ' disegni non copiati.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
-	}
-	return 0 === $missing;
+	return true;
 }
